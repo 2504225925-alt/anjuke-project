@@ -8,7 +8,7 @@
 选题：安居客房产网站模仿与制作
 端：PC 端
 后端路径：路径 C（本地 JSON 数据 + fetch 模拟接口）
-发布地址：https://gitee.com/（待填写）
+发布地址：https://gitee.com/ainila_ytb/anjuke-project（公开仓库）
 
 ## 二、技术架构
 - 表现层：HTML5 + CSS3（Flex / Grid 布局、transition / animation 动画、Canvas 粒子背景）
