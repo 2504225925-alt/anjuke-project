@@ -2,7 +2,7 @@
  * 姓名：于桐彬  学号：24003150115  时间：2026年12月
  * 列表页脚本：筛选（tab 效果）、排序、分页、数据渲染
  */
-yuRenderHeader('二手房');
+yuRenderHeader(yuQuery('type') === 'rent' ? '租房' : '二手房');
 yuRenderFooter();
 
 var yuIsRent = yuQuery('type') === 'rent';
