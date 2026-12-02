@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "李文博",
+    "shop": "安居客沈河旗舰店",
+    "phone": "138-0000-1001",
+    "rating": 4.9,
+    "dealCount": 126,
+    "avatar": "images/agent1.svg"
+  },
+  {
+    "id": 2,
+    "name": "王雪梅",
+    "shop": "安居客浑南旗舰店",
+    "phone": "138-0000-1002",
+    "rating": 4.8,
+    "dealCount": 98,
+    "avatar": "images/agent2.svg"
+  },
+  {
+    "id": 3,
+    "name": "张建国",
+    "shop": "安居客和平旗舰店",
+    "phone": "138-0000-1003",
+    "rating": 4.7,
+    "dealCount": 85,
+    "avatar": "images/agent3.svg"
+  }
+]

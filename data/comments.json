@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "houseId": 1,
+    "userId": 2,
+    "content": "房子采光确实不错，经纪人也很专业。",
+    "createTime": "2026-11-20"
+  },
+  {
+    "id": 2,
+    "houseId": 2,
+    "userId": 1,
+    "content": "园区环境很好，价格略高但值得。",
+    "createTime": "2026-11-22"
+  },
+  {
+    "id": 3,
+    "houseId": 3,
+    "userId": 2,
+    "content": "适合单身居住，交通方便。",
+    "createTime": "2026-11-23"
+  }
+]
