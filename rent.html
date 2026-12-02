@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沈阳租房 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css?v=rent1">
+</head>
+<body>
+  <header class="yu-header">
+    <div class="yu-container yu-header-inner">
+      <a href="index.html" class="yu-logo"><span class="yu-logo-icon">寓</span>安居<span class="yu-logo-orange">客</span></a>
+      <nav class="yu-nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">二手房</a>
+        <a href="rent.html" class="active">租房</a>
+        <a href="ai.html">AI 找房</a>
+        <a href="about.html">关于我们</a>
+      </nav>
+      <div class="yu-header-actions" id="yuHeaderActions">
+        <a href="login.html" class="yu-btn yu-btn-outline yu-btn-sm">登录</a>
+        <a href="register.html" class="yu-btn yu-btn-primary yu-btn-sm">注册</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="yu-page-head">
+    <div class="yu-container">
+      <div class="yu-breadcrumb"><a href="index.html">首页</a> &gt; <span>租房</span></div>
+      <h2 id="yuListTitle" style="font-size:24px">沈阳租房</h2>
+    </div>
+  </div>
+
+  <div class="yu-container" style="padding-top:20px">
+    <div class="yu-filter">
+      <div class="yu-filter-row"><span class="yu-filter-label">区域</span><div class="yu-filter-options" id="yuDistrictFilter"></div></div>
+      <div class="yu-filter-row"><span class="yu-filter-label">租金</span><div class="yu-filter-options" id="yuPriceFilter"></div></div>
+      <div class="yu-filter-row"><span class="yu-filter-label">户型</span><div class="yu-filter-options" id="yuLayoutFilter"></div></div>
+    </div>
+    <div class="yu-list-toolbar">
+      <div>共找到 <strong id="yuTotal" style="color:#f97316;font-size:18px">0</strong> 套房源</div>
+      <div><select id="yuSort"><option value="newest">最新发布</option><option value="priceAsc">租金从低到高</option><option value="priceDesc">租金从高到低</option><option value="areaDesc">面积从大到小</option></select></div>
+    </div>
+    <div class="yu-card-grid" id="yuList"></div>
+    <div class="yu-pagination" id="yuPagination"></div>
+  </div>
+
+  <footer class="yu-footer">
+    <div class="yu-container">
+      <div class="yu-footer-grid">
+        <div><h4>安居客 Anjuke</h4><p>让找房更简单，让居住更美好。<br>专注为用户提供真实、可靠的房源信息服务。</p></div>
+        <div><h4>关于我们</h4><a href="about.html">公司简介</a><br><a href="about.html">加入我们</a><br><a href="about.html">联系我们</a></div>
+        <div><h4>帮助中心</h4><a href="about.html">新手指南</a><br><a href="about.html">常见问题</a><br><a href="about.html">意见反馈</a></div>
+        <div><h4>法律声明</h4><a href="about.html">隐私政策</a><br><a href="about.html">用户协议</a><br><a href="about.html">房源发布规范</a></div>
+      </div>
+      <div class="yu-footer-bottom">Copyright © 2026 安居客仿制项目 · 于桐彬 24003150115 · 仅用于课程设计</div>
+    </div>
+  </footer>
+
+  <script src="js/yu_common.js?v=rent1"></script>
+  <script src="js/yu_api.js?v=rent1"></script>
+  <script>
+  /* 租房列表页专用脚本（内联，独立于列表页，完全避免缓存干扰） */
+  var yuRent = { district: '全部', price: '全部', layout: '全部', sort: 'newest', page: 1, size: 8 };
+  var yuDistricts = ['全部', '沈河区', '和平区', '皇姑区', '铁西区', '浑南区', '于洪区'];
+  var yuPrices = ['全部', '3000元以下', '3000-5000元', '5000-8000元', '8000元以上'];
+  var yuLayouts = ['全部', '1室1厅', '2室1厅', '3室2厅', '4室2厅'];
+
+  function yuRenderFilter(boxId, options, key) {
+    var box = document.getElementById(boxId);
+    box.innerHTML = options.map(function (o) {
+      return '<a href="javascript:;" class="' + (yuRent[key] === o ? 'active' : '') + '" data-val="' + o + '">' + o + '</a>';
+    }).join('');
+    box.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { yuRent[key] = a.dataset.val; yuRent.page = 1; yuRenderFilters(); yuLoadRent(); });
+    });
+  }
+  function yuRenderFilters() {
+    yuRenderFilter('yuDistrictFilter', yuDistricts, 'district');
+    yuRenderFilter('yuPriceFilter', yuPrices, 'price');
+    yuRenderFilter('yuLayoutFilter', yuLayouts, 'layout');
+  }
+  function yuPriceRange(p) {
+    if (p === '3000元以下') return ['', '3000'];
+    if (p === '3000-5000元') return ['3000', '5000'];
+    if (p === '5000-8000元') return ['5000', '8000'];
+    if (p === '8000元以上') return ['8000', ''];
+    return ['', ''];
+  }
+  function yuRentCard(h) {
+    return '<article class="yu-card" onclick="location.href=\'detail.html?id=' + h.id + '&type=rent\'">' +
+      '<img class="yu-card-img" src="' + h.image + '" alt="房源图片">' +
+      '<div class="yu-card-body">' +
+      '<div class="yu-card-title">' + h.title + '</div>' +
+      '<div class="yu-card-meta">' + yuIcon('location') + h.district + ' · ' + h.community + ' · ' + h.layout + '</div>' +
+      '<div class="yu-card-tags">' + h.tags.split(' ').map(function (t) { return '<span class="yu-tag">' + t + '</span>'; }).join('') + '</div>' +
+      '<div class="yu-card-price">' + h.price + '<small>元/月 · ' + h.area + '㎡</small></div>' +
+      '<div class="yu-card-foot"><span>' + h.publishDate + ' 发布 · ' + h.views + ' 次浏览</span><span style="color:#2563eb">整租</span></div>' +
+      '</div></article>';
+  }
+  async function yuLoadRent() {
+    var r = yuPriceRange(yuRent.price);
+    var res = await yuApi.getHouses({ type: 'rent', page: yuRent.page, size: yuRent.size,
+      district: yuRent.district, layout: yuRent.layout, minPrice: r[0], maxPrice: r[1], sort: yuRent.sort });
+    if (res.code !== 0) { yuToast(res.message); return; }
+    document.getElementById('yuTotal').textContent = res.data.total;
+    var box = document.getElementById('yuList');
+    box.innerHTML = res.data.list.length ? res.data.list.map(yuRentCard).join('')
+      : '<div class="yu-empty" style="grid-column:1/-1">没有找到符合条件的租房房源。</div>';
+    var pages = Math.ceil(res.data.total / yuRent.size), ph = '';
+    for (var i = 1; i <= pages; i++) ph += '<a class="' + (i === yuRent.page ? 'active' : '') + '" data-p="' + i + '">' + i + '</a>';
+    var pbox = document.getElementById('yuPagination'); pbox.innerHTML = ph;
+    pbox.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { yuRent.page = Number(a.dataset.p); yuLoadRent(); window.scrollTo({ top: 200, behavior: 'smooth' }); });
+    });
+  }
+  document.getElementById('yuSort').addEventListener('change', function (e) { yuRent.sort = e.target.value; yuRent.page = 1; yuLoadRent(); });
+  // 顶栏登录态
+  var u = yuGetUser();
+  if (u) {
+    document.getElementById('yuHeaderActions').innerHTML =
+      '<a href="profile.html" class="yu-user-chip"><span class="yu-avatar-sm">' + u.nickname.charAt(0) + '</span>' + u.nickname + '</a>' +
+      '<a href="admin.html" class="yu-btn yu-btn-outline yu-btn-sm">后台管理</a>' +
+      '<button class="yu-btn yu-btn-sm" style="background:#f1f5f9;color:#475569" onclick="yuLogout()">退出</button>';
+  }
+  yuRenderFilters();
+  yuLoadRent();
+  </script>
+</body>
+</html>
