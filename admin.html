@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css">
+</head>
+<body>
+  <div class="yu-admin-layout">
+    <aside class="yu-admin-side">
+      <h3>安居客 · 管理后台</h3>
+      <a href="javascript:;" class="active" data-page="dashboard">仪表盘</a>
+      <a href="javascript:;" data-page="houses">房源管理</a>
+      <a href="javascript:;" data-page="users">用户管理</a>
+      <a href="javascript:;" data-page="agents">经纪人管理</a>
+      <a href="index.html" style="margin-top:20px;color:#94a3b8">← 返回前台</a>
+    </aside>
+    <main class="yu-admin-main" id="yuAdminMain"></main>
+  </div>
+
+  <div class="yu-modal-mask" id="yuModalMask">
+    <div class="yu-modal">
+      <h3 id="yuModalTitle">编辑</h3>
+      <form id="yuEntityForm"></form>
+      <div class="yu-modal-actions">
+        <button class="yu-btn" style="background:#f1f5f9;color:#475569" id="yuModalCancel">取消</button>
+        <button class="yu-btn yu-btn-primary" id="yuModalSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/yu_common.js"></script>
+  <script src="js/yu_api.js"></script>
+  <script src="js/echarts.min.js"></script>
+  <script src="js/yu_admin.js"></script>
+</body>
+</html>
