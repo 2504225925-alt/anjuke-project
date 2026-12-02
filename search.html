@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索结果 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css">
+</head>
+<body>
+  <div id="yuHeader"></div>
+  <div class="yu-page-head">
+    <div class="yu-container">
+      <div class="yu-breadcrumb"><a href="index.html">首页</a> &gt; 搜索结果</div>
+      <form class="yu-search-box" style="margin-top:14px;max-width:700px;box-shadow:none;border:1px solid #e5e7eb" id="yuSearchAgain">
+        <input type="text" id="yuSearchInput" placeholder="搜索房源" style="background:#f8fafc">
+        <button class="yu-btn yu-btn-primary" type="submit">搜索</button>
+      </form>
+    </div>
+  </div>
+  <div class="yu-container" style="padding-top:20px">
+    <div id="yuHistory" style="margin-bottom:16px;font-size:13px;color:#6b7280"></div>
+    <div class="yu-list-toolbar"><div>搜索“<strong id="yuKw" style="color:#f97316"></strong>”，找到 <strong id="yuTotal" style="color:#f97316">0</strong> 套房源</div></div>
+    <div class="yu-card-grid" id="yuResults"></div>
+  </div>
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js"></script>
+  <script src="js/yu_api.js"></script>
+  <script src="js/yu_search.js"></script>
+</body>
+</html>

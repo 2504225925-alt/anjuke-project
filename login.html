@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css">
+</head>
+<body>
+  <div id="yuHeader"></div>
+  <div class="yu-auth-wrap">
+    <div class="yu-auth-card">
+      <h2>欢迎回来</h2>
+      <p class="yu-auth-sub">登录安居客，发现你的理想之家</p>
+      <form id="yuLoginForm" novalidate>
+        <div class="yu-form-group">
+          <label>用户名</label>
+          <input type="text" id="yuLoginUser" placeholder="请输入用户名" autocomplete="username">
+          <div class="yu-error-msg" id="yuUserErr"></div>
+        </div>
+        <div class="yu-form-group">
+          <label>密码</label>
+          <input type="password" id="yuLoginPwd" placeholder="请输入密码（6-20位）" autocomplete="current-password">
+          <div class="yu-error-msg" id="yuPwdErr"></div>
+        </div>
+        <div class="yu-form-group">
+          <label>图形验证码 <span style="font-weight:400;color:#9ca3af">（点击图片可刷新）</span></label>
+          <div class="yu-captcha">
+            <input type="text" id="yuCaptchaInput" placeholder="请输入4位验证码" style="flex:1" maxlength="4">
+            <canvas id="yuCaptchaCanvas" width="120" height="43" title="点击刷新"></canvas>
+          </div>
+          <div class="yu-error-msg" id="yuCapErr"></div>
+        </div>
+        <button type="submit" class="yu-btn yu-btn-primary">登 录</button>
+      </form>
+      <div class="yu-auth-link">还没有账号？<a href="register.html">立即注册</a>　　测试账号：yu_tongbin / 123456</div>
+    </div>
+  </div>
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js"></script>
+  <script src="js/yu_api.js"></script>
+  <script src="js/yu_auth.js"></script>
+</body>
+</html>

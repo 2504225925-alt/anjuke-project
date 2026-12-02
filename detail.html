@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>房源详情 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css">
+</head>
+<body>
+  <div id="yuHeader"></div>
+
+  <div class="yu-page-head">
+    <div class="yu-container"><div class="yu-breadcrumb"><a href="index.html">首页</a> &gt; <a href="list.html">二手房</a> &gt; <span id="yuCrumb">房源详情</span></div></div>
+  </div>
+
+  <div class="yu-container" style="padding-top:24px">
+    <div class="yu-detail-layout">
+      <div class="yu-detail-main">
+        <img class="yu-detail-img" id="yuDetailImg" src="images/house1.svg" alt="房源图片">
+        <h1 class="yu-detail-title" id="yuDetailTitle">加载中...</h1>
+        <div class="yu-detail-price" id="yuDetailPrice"></div>
+        <div class="yu-detail-specs">
+          <div class="yu-detail-spec"><strong id="yuSpecLayout">—</strong><span>户型</span></div>
+          <div class="yu-detail-spec"><strong id="yuSpecArea">—</strong><span>建筑面积</span></div>
+          <div class="yu-detail-spec"><strong id="yuSpecDistrict">—</strong><span>所在区域</span></div>
+          <div class="yu-detail-spec"><strong id="yuSpecDate">—</strong><span>发布时间</span></div>
+        </div>
+        <h3 style="margin-bottom:12px">房源描述</h3>
+        <p class="yu-detail-desc" id="yuDetailDesc"></p>
+        <div style="margin-top:30px;border-top:1px solid #e5e7eb;padding-top:20px">
+          <h3 style="margin-bottom:12px">用户评论 <span id="yuCommentCount" style="color:#6b7280;font-size:14px;font-weight:400"></span></h3>
+          <div id="yuCommentList"></div>
+          <div class="yu-comment-form" style="margin-top:16px">
+            <textarea id="yuCommentInput" rows="3" placeholder="写下你的看法，与其他找房人交流..."></textarea>
+            <button class="yu-btn yu-btn-primary" style="margin-top:10px" id="yuCommentBtn">发表评论</button>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="yu-side-card">
+          <div class="yu-agent-card">
+            <img id="yuAgentAvatar" src="images/agent1.svg" alt="经纪人头像">
+            <div><h4 id="yuAgentName">—</h4><p id="yuAgentShop">—</p><p><svg class="yu-icon" style="color:#f59e0b;width:14px;height:14px"><use href="images/icons.svg#yu-icon-star"></use></svg> <span id="yuAgentRating"></span> · 成交 <span id="yuAgentDeal"></span> 套</p></div>
+          </div>
+          <button class="yu-btn yu-btn-accent" style="width:100%" id="yuContactBtn"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-phone"></use></svg> 联系电话</button>
+          <button class="yu-btn yu-btn-outline" style="width:100%;margin-top:10px" id="yuFavBtn"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-heart"></use></svg> 收藏房源</button>
+        </div>
+        <div class="yu-side-card">
+          <h3 style="margin-bottom:14px">相似房源推荐</h3>
+          <div id="yuRelated" style="display:flex;flex-direction:column;gap:14px"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js"></script>
+  <script src="js/yu_api.js"></script>
+  <script src="js/yu_detail.js"></script>
+</body>
+</html>

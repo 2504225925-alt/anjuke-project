@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css">
+</head>
+<body>
+  <div id="yuHeader"></div>
+  <div class="yu-container" style="padding-top:24px">
+    <div class="yu-profile-grid">
+      <aside class="yu-profile-side">
+        <div class="yu-avatar-lg" id="yuProfileAvatar">友</div>
+        <h3 id="yuProfileName">未登录</h3>
+        <p style="color:#6b7280;font-size:13px" id="yuProfileId"></p>
+        <nav class="yu-profile-menu">
+          <a href="javascript:;" class="active" data-tab="info">个人信息</a>
+          <a href="javascript:;" data-tab="fav">我的收藏</a>
+          <a href="javascript:;" data-tab="history">浏览记录</a>
+          <a href="javascript:;" data-tab="setting">账号设置</a>
+        </nav>
+      </aside>
+      <main class="yu-profile-main" id="yuProfileMain"></main>
+    </div>
+  </div>
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js"></script>
+  <script src="js/yu_api.js"></script>
+  <script src="js/yu_profile.js"></script>
+</body>
+</html>
