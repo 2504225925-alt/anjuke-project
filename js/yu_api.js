@@ -2,7 +2,7 @@
  * 姓名：于桐彬  学号：24003150115  时间：2026年12月
  * 数据接口封装：本地 JSON + fetch，统一响应 { code, message, data }
  */
-var yuDB = { houses: [], agents: [], users: [], comments: [], categories: [] };
+var yuDB = { houses: [], rents: [], agents: [], users: [], comments: [], categories: [] };
 
 function yuOk(data) { return Promise.resolve({ code: 0, message: 'ok', data: data }); }
 function yuFail(code, message) { return Promise.resolve({ code: code, message: message, data: null }); }
@@ -10,7 +10,7 @@ function yuFail(code, message) { return Promise.resolve({ code: code, message: m
 // 加载全部本地数据
 async function yuLoadDB() {
   if (yuDB.houses.length) return;
-  var names = ['houses', 'agents', 'users', 'comments', 'categories'];
+  var names = ['houses', 'rents', 'agents', 'users', 'comments', 'categories'];
   await Promise.all(names.map(async function (n) {
     var res = await fetch('data/' + n + '.json');
     yuDB[n] = await res.json();
@@ -35,7 +35,8 @@ var yuApi = {
   getHouses: async function (p) {
     await yuLoadDB();
     p = p || {};
-    var list = yuData('houses').filter(function (h) { return h.status !== 0; });
+    var entity = (p.type === 'rent') ? 'rents' : 'houses';
+    var list = yuData(entity).filter(function (h) { return h.status !== 0; });
     if (p.district && p.district !== '全部') list = list.filter(function (h) { return h.district === p.district; });
     if (p.layout && p.layout !== '全部') list = list.filter(function (h) { return h.layout === p.layout; });
     if (p.kw) {
@@ -56,9 +57,11 @@ var yuApi = {
   },
 
   // 房源详情：按 id（URL 传参）
-  getHouseById: async function (id) {
+  getHouseById: async function (id, type) {
     await yuLoadDB();
-    var h = yuData('houses').find(function (x) { return x.id === Number(id); });
+    var entity = (type === 'rent') ? 'rents' : 'houses';
+    var h = yuData(entity).find(function (x) { return x.id === Number(id); });
+    if (!h && type === 'rent') h = yuData('rents').find(function (x) { return x.id === Number(id); });
     return h ? yuOk(h) : yuFail(404, '房源不存在');
   },
 

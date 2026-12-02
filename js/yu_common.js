@@ -48,13 +48,13 @@ function yuToggleFav(id) {
 }
 function yuRenderCard(h) {
   var fav = yuFavs().indexOf(h.id) >= 0;
-  return '<article class="yu-card" onclick="location.href=\'detail.html?id=' + h.id + '\'">' +
+  return '<article class="yu-card" onclick="location.href=\'detail.html?id=' + h.id + (h.type === 'rent' ? '&type=rent' : '') + '\'">' +
     '<img class="yu-card-img" src="' + h.image + '" alt="房源图片">' +
     '<div class="yu-card-body">' +
     '<div class="yu-card-title">' + h.title + '</div>' +
     '<div class="yu-card-meta">' + yuIcon('location') + h.district + ' · ' + h.community + ' · ' + h.layout + '</div>' +
     '<div class="yu-card-tags">' + h.tags.split(' ').map(function (t) { return '<span class="yu-tag">' + t + '</span>'; }).join('') + '</div>' +
-    '<div class="yu-card-price">' + h.price + '<small>万 · ' + h.area + '㎡</small></div>' +
+    '<div class="yu-card-price">' + h.price + '<small>' + (h.type === 'rent' ? '元/月' : '万') + ' · ' + h.area + '㎡</small></div>' +
     '<div class="yu-card-foot"><span>' + h.publishDate + ' 发布 · ' + h.views + ' 次浏览</span>' +
     '<button class="yu-fav-btn' + (fav ? ' active' : '') + '" data-fav="' + h.id + '" onclick="event.stopPropagation();yuToggleFav(' + h.id + ')">' + yuIcon('heart') + (fav ? '已收藏' : '收藏') + '</button></div>' +
     '</div></article>';

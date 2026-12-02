@@ -5,6 +5,7 @@
 yuRenderHeader('二手房');
 yuRenderFooter();
 
+var yuIsRent = yuQuery('type') === 'rent';
 var yuState = {
   district: yuQuery('district') || '全部',
   price: '全部',
@@ -12,12 +13,15 @@ var yuState = {
   sort: yuQuery('sort') || 'newest',
   page: Number(yuQuery('page') || 1),
   size: 8,
-  kw: yuQuery('kw') || ''
+  kw: yuQuery('kw') || '',
+  type: yuIsRent ? 'rent' : 'sale'
 };
 
 // ---------- 筛选选项渲染（JS 效果 2：tab 选项卡） ----------
 var yuDistricts = ['全部', '沈河区', '和平区', '皇姑区', '铁西区', '浑南区', '于洪区'];
-var yuPrices = ['全部', '100万以下', '100-200万', '200-300万', '300万以上'];
+var yuPrices = yuIsRent
+  ? ['全部', '3000元以下', '3000-5000元', '5000-8000元', '8000元以上']
+  : ['全部', '100万以下', '100-200万', '200-300万', '300万以上'];
 var yuLayouts = ['全部', '1室1厅', '2室1厅', '3室2厅', '4室2厅'];
 
 function yuRenderFilter(boxId, options, key) {
@@ -43,10 +47,17 @@ yuRenderAllFilters();
 
 // 价格区间映射
 function yuPriceRange(p) {
-  if (p === '100万以下') return ['', '100'];
-  if (p === '100-200万') return ['100', '200'];
-  if (p === '200-300万') return ['200', '300'];
-  if (p === '300万以上') return ['300', ''];
+  if (yuIsRent) {
+    if (p === '3000元以下') return ['', '3000'];
+    if (p === '3000-5000元') return ['3000', '5000'];
+    if (p === '5000-8000元') return ['5000', '8000'];
+    if (p === '8000元以上') return ['8000', ''];
+  } else {
+    if (p === '100万以下') return ['', '100'];
+    if (p === '100-200万') return ['100', '200'];
+    if (p === '200-300万') return ['200', '300'];
+    if (p === '300万以上') return ['300', ''];
+  }
   return ['', ''];
 }
 
@@ -56,7 +67,7 @@ async function yuLoad() {
   var res = await yuApi.getHouses({
     page: yuState.page, size: yuState.size, district: yuState.district,
     layout: yuState.layout, minPrice: range[0], maxPrice: range[1],
-    sort: yuState.sort, kw: yuState.kw
+    sort: yuState.sort, kw: yuState.kw, type: yuState.type
   });
   if (res.code !== 0) { yuToast(res.message); return; }
   document.getElementById('yuTotal').textContent = res.data.total;
@@ -87,5 +98,11 @@ document.getElementById('yuSort').value = yuState.sort;
 document.getElementById('yuSort').addEventListener('change', function (e) {
   yuState.sort = e.target.value; yuState.page = 1; yuLoad();
 });
-if (yuState.district !== '全部') document.getElementById('yuCurrentTitle').textContent = yuState.district + '二手房';
+// 根据租房/二手房切换页面标题
+if (yuIsRent) {
+  document.getElementById('yuListTitle').textContent = '沈阳租房';
+  document.getElementById('yuCurrentTitle').textContent = '租房';
+} else if (yuState.district !== '全部') {
+  document.getElementById('yuCurrentTitle').textContent = yuState.district + '二手房';
+}
 yuLoad();

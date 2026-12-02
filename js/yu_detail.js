@@ -9,14 +9,17 @@ var yuHouseId = yuQuery('id') || 1;
 
 (async function () {
   // ---------- URL 传参加载详情（实验原理 2） ----------
-  var res = await yuApi.getHouseById(yuHouseId);
+  var yuType = yuQuery('type') || '';
+  var res = await yuApi.getHouseById(yuHouseId, yuType);
   if (res.code !== 0) { document.querySelector('.yu-detail-main').innerHTML = '<div class="yu-empty">房源不存在</div>'; return; }
   var h = res.data;
   document.title = h.title + ' - 安居客';
   document.getElementById('yuCrumb').textContent = h.community;
   document.getElementById('yuDetailImg').src = h.image;
   document.getElementById('yuDetailTitle').textContent = h.title;
-  document.getElementById('yuDetailPrice').innerHTML = h.price + ' 万 <span style="font-size:14px;color:#6b7280;font-weight:400">单价约 ' + Math.round(h.price * 10000 / h.area) + ' 元/㎡</span>';
+  document.getElementById('yuDetailPrice').innerHTML = h.type === 'rent'
+    ? h.price + ' 元/月 <span style="font-size:14px;color:#6b7280;font-weight:400">约 ' + Math.round(h.price / h.area) + ' 元/㎡/月</span>'
+    : h.price + ' 万 <span style="font-size:14px;color:#6b7280;font-weight:400">单价约 ' + Math.round(h.price * 10000 / h.area) + ' 元/㎡</span>';
   document.getElementById('yuSpecLayout').textContent = h.layout;
   document.getElementById('yuSpecArea').textContent = h.area + '㎡';
   document.getElementById('yuSpecDistrict').textContent = h.district;
