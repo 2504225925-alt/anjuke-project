@@ -8,7 +8,9 @@
 选题：安居客房产网站模仿与制作
 端：PC 端
 后端路径：路径 C（本地 JSON 数据 + fetch 模拟接口）
-发布地址：https://gitee.com/ainila_ytb/anjuke-project
+发布地址：
+Gitee: https://gitee.com/ainila_ytb/anjuke-project
+GitHub: https://github.com/2504225925-alt/anjuke-project
 （公开仓库，可 git clone）
 
 ## 二、技术架构
