@@ -11,6 +11,7 @@
 发布地址：
 Gitee: https://gitee.com/ainila_ytb/anjuke-project
 GitHub: https://github.com/2504225925-alt/anjuke-project
+在线访问: https://2504225925-alt.github.io/anjuke-project/
 （公开仓库，可 git clone）
 
 ## 二、技术架构
