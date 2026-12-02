@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>二手房列表 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css">
+</head>
+<body>
+  <div id="yuHeader"></div>
+
+  <div class="yu-page-head">
+    <div class="yu-container">
+      <div class="yu-breadcrumb"><a href="index.html">首页</a> &gt; <span id="yuCurrentTitle">二手房</span></div>
+      <h2 id="yuListTitle" style="font-size:24px">沈阳二手房</h2>
+    </div>
+  </div>
+
+  <div class="yu-container" style="padding-top:20px">
+    <div class="yu-filter">
+      <div class="yu-filter-row"><span class="yu-filter-label">区域</span><div class="yu-filter-options" id="yuDistrictFilter"></div></div>
+      <div class="yu-filter-row"><span class="yu-filter-label">价格</span><div class="yu-filter-options" id="yuPriceFilter"></div></div>
+      <div class="yu-filter-row"><span class="yu-filter-label">户型</span><div class="yu-filter-options" id="yuLayoutFilter"></div></div>
+    </div>
+
+    <div class="yu-list-toolbar">
+      <div>共找到 <strong id="yuTotal" style="color:#f97316;font-size:18px">0</strong> 套房源</div>
+      <div>
+        <select id="yuSort">
+          <option value="newest">最新发布</option>
+          <option value="priceAsc">价格从低到高</option>
+          <option value="priceDesc">价格从高到低</option>
+          <option value="areaDesc">面积从大到小</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="yu-card-grid" id="yuList"></div>
+    <div class="yu-pagination" id="yuPagination"></div>
+  </div>
+
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js"></script>
+  <script src="js/yu_api.js"></script>
+  <script src="js/yu_list.js"></script>
+</body>
+</html>

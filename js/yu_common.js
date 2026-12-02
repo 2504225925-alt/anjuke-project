@@ -1,0 +1,197 @@
+/*
+ * 姓名：于桐彬  学号：24003150115  时间：2026年12月
+ * 公共脚本：页头页脚渲染、登录态、工具函数
+ */
+
+// ---------- 工具函数 ----------
+function yuIcon(name, cls) {
+  return '<svg class="yu-icon ' + (cls || '') + '"><use href="images/icons.svg#yu-icon-' + name + '"></use></svg>';
+}
+function yuToast(msg) {
+  var t = document.createElement('div');
+  t.className = 'yu-toast show';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function () { t.classList.remove('show'); setTimeout(function () { t.remove(); }, 300); }, 2200);
+}
+function yuGetToken() { return localStorage.getItem('yu_token') || ''; }
+function yuSetToken(token, user) {
+  localStorage.setItem('yu_token', token);
+  localStorage.setItem('yu_user', JSON.stringify(user));
+}
+function yuGetUser() {
+  try { return JSON.parse(localStorage.getItem('yu_user') || 'null'); } catch (e) { return null; }
+}
+function yuLogout() {
+  localStorage.removeItem('yu_token');
+  localStorage.removeItem('yu_user');
+  location.href = 'index.html';
+}
+function yuFormatDate(ts) {
+  var d = new Date(ts);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function yuQuery(name) {
+  return new URLSearchParams(location.search).get(name);
+}
+
+// ---------- 房源卡片渲染（各页面复用） ----------
+function yuFavs() {
+  try { return JSON.parse(localStorage.getItem('yu_favs') || '[]'); } catch (e) { return []; }
+}
+function yuToggleFav(id) {
+  var favs = yuFavs(), i = favs.indexOf(Number(id));
+  if (i >= 0) { favs.splice(i, 1); yuToast('已取消收藏'); } else { favs.push(Number(id)); yuToast('收藏成功'); }
+  localStorage.setItem('yu_favs', JSON.stringify(favs));
+  var btn = document.querySelector('[data-fav="' + id + '"]');
+  if (btn) btn.classList.toggle('active', favs.indexOf(Number(id)) >= 0);
+}
+function yuRenderCard(h) {
+  var fav = yuFavs().indexOf(h.id) >= 0;
+  return '<article class="yu-card" onclick="location.href=\'detail.html?id=' + h.id + '\'">' +
+    '<img class="yu-card-img" src="' + h.image + '" alt="房源图片">' +
+    '<div class="yu-card-body">' +
+    '<div class="yu-card-title">' + h.title + '</div>' +
+    '<div class="yu-card-meta">' + yuIcon('location') + h.district + ' · ' + h.community + ' · ' + h.layout + '</div>' +
+    '<div class="yu-card-tags">' + h.tags.split(' ').map(function (t) { return '<span class="yu-tag">' + t + '</span>'; }).join('') + '</div>' +
+    '<div class="yu-card-price">' + h.price + '<small>万 · ' + h.area + '㎡</small></div>' +
+    '<div class="yu-card-foot"><span>' + h.publishDate + ' 发布 · ' + h.views + ' 次浏览</span>' +
+    '<button class="yu-fav-btn' + (fav ? ' active' : '') + '" data-fav="' + h.id + '" onclick="event.stopPropagation();yuToggleFav(' + h.id + ')">' + yuIcon('heart') + (fav ? '已收藏' : '收藏') + '</button></div>' +
+    '</div></article>';
+}
+
+// ---------- 页头 ----------
+function yuRenderHeader(active) {
+  var user = yuGetUser();
+  var actions = user
+    ? '<div class="yu-header-actions"><a href="profile.html" class="yu-user-chip"><span class="yu-avatar-sm">' + user.nickname.charAt(0) + '</span>' + user.nickname + '</a><a href="admin.html" class="yu-btn yu-btn-outline yu-btn-sm">后台管理</a><button class="yu-btn yu-btn-sm" style="background:#f1f5f9;color:#475569" onclick="yuLogout()">退出</button></div>'
+    : '<div class="yu-header-actions"><a href="login.html" class="yu-btn yu-btn-outline yu-btn-sm">登录</a><a href="register.html" class="yu-btn yu-btn-primary yu-btn-sm">注册</a></div>';
+  var nav = [
+    ['index.html', '首页'], ['list.html', '二手房'], ['list.html?type=rent', '租房'],
+    ['ai.html', 'AI 找房'], ['about.html', '关于我们']
+  ];
+  var navHtml = nav.map(function (item) {
+    var cls = (active === item[1]) ? ' class="active"' : '';
+    return '<a href="' + item[0] + '"' + cls + '>' + item[1] + '</a>';
+  }).join('');
+  var html =
+    '<header class="yu-header"><div class="yu-container yu-header-inner">' +
+    '<a href="index.html" class="yu-logo"><span class="yu-logo-icon">寓</span>安居<span class="yu-logo-orange">客</span></a>' +
+    '<nav class="yu-nav">' + navHtml + '</nav>' + actions +
+    '</div></header>';
+  var box = document.getElementById('yuHeader');
+  if (box) box.innerHTML = html;
+}
+
+// ---------- 页脚 ----------
+function yuRenderFooter() {
+  var html =
+    '<footer class="yu-footer"><div class="yu-container">' +
+    '<div class="yu-footer-grid">' +
+    '<div><h4>安居客 Anjuke</h4><p>让找房更简单，让居住更美好。<br>专注为用户提供真实、可靠的房源信息服务。</p></div>' +
+    '<div><h4>关于我们</h4><a href="about.html">公司简介</a><br><a href="about.html">加入我们</a><br><a href="about.html">联系我们</a></div>' +
+    '<div><h4>帮助中心</h4><a href="about.html">新手指南</a><br><a href="about.html">常见问题</a><br><a href="about.html">意见反馈</a></div>' +
+    '<div><h4>法律声明</h4><a href="about.html">隐私政策</a><br><a href="about.html">用户协议</a><br><a href="about.html">房源发布规范</a></div>' +
+    '</div><div class="yu-footer-bottom">Copyright © 2026 安居客仿制项目 · 于桐彬 24003150115 · 仅用于课程设计</div>' +
+    '</div></footer>' +
+    '<div class="yu-back-top" id="yuBackTop" title="返回顶部">' + yuIcon('arrow') + '</div>';
+  var box = document.getElementById('yuFooter');
+  if (box) {
+    box.innerHTML = html;
+    window.addEventListener('scroll', function () {
+      var btn = document.getElementById('yuBackTop');
+      if (btn) btn.classList.toggle('show', window.scrollY > 300);
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('#yuBackTop')) window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+}
+
+// ---------- 简易 MD5（用于登录注册密码加密存储） ----------
+function yuMD5(str) {
+  function yuRotateLeft(lValue, iShiftBits) { return (lValue << iShiftBits) | (lValue >>> (32 - iShiftBits)); }
+  function yuAddUnsigned(lX, lY) {
+    var lX4, lY4, lX8, lY8, lResult;
+    lX8 = (lX & 0x80000000); lY8 = (lY & 0x80000000); lX4 = (lX & 0x40000000); lY4 = (lY & 0x40000000);
+    lResult = (lX & 0x3FFFFFFF) + (lY & 0x3FFFFFFF);
+    if (lX4 & lY4) return (lResult ^ 0x80000000 ^ lX8 ^ lY8);
+    if (lX4 | lY4) { if (lResult & 0x40000000) return (lResult ^ 0xC0000000 ^ lX8 ^ lY8); else return (lResult ^ 0x40000000 ^ lX8 ^ lY8); }
+    else return (lResult ^ lX8 ^ lY8);
+  }
+  function yuF(x, y, z) { return (x & y) | ((~x) & z); }
+  function yuG(x, y, z) { return (x & z) | (y & (~z)); }
+  function yuH(x, y, z) { return (x ^ y ^ z); }
+  function yuI(x, y, z) { return (y ^ (x | (~z))); }
+  function yuFF(a, b, c, d, x, s, ac) { a = yuAddUnsigned(a, yuAddUnsigned(yuAddUnsigned(yuF(b, c, d), x), ac)); return yuAddUnsigned(yuRotateLeft(a, s), b); }
+  function yuGG(a, b, c, d, x, s, ac) { a = yuAddUnsigned(a, yuAddUnsigned(yuAddUnsigned(yuG(b, c, d), x), ac)); return yuAddUnsigned(yuRotateLeft(a, s), b); }
+  function yuHH(a, b, c, d, x, s, ac) { a = yuAddUnsigned(a, yuAddUnsigned(yuAddUnsigned(yuH(b, c, d), x), ac)); return yuAddUnsigned(yuRotateLeft(a, s), b); }
+  function yuII(a, b, c, d, x, s, ac) { a = yuAddUnsigned(a, yuAddUnsigned(yuAddUnsigned(yuI(b, c, d), x), ac)); return yuAddUnsigned(yuRotateLeft(a, s), b); }
+  function yuConvertToWordArray(s) {
+    var lWordCount, lMessageLength = s.length, lNumberOfWords_temp1 = lMessageLength + 8;
+    var lNumberOfWords_temp2 = (lNumberOfWords_temp1 - (lNumberOfWords_temp1 % 64)) / 64;
+    var lNumberOfWords = (lNumberOfWords_temp2 + 1) * 16;
+    var lWordArray = Array(lNumberOfWords - 1), lBytePosition = 0, lByteCount = 0;
+    while (lByteCount < lMessageLength) {
+      lWordCount = (lByteCount - (lByteCount % 4)) / 4;
+      lBytePosition = (lByteCount % 4) * 8;
+      lWordArray[lWordCount] = (lWordArray[lWordCount] | (s.charCodeAt(lByteCount) << lBytePosition));
+      lByteCount++;
+    }
+    lWordCount = (lByteCount - (lByteCount % 4)) / 4;
+    lBytePosition = (lByteCount % 4) * 8;
+    lWordArray[lWordCount] = lWordArray[lWordCount] | (0x80 << lBytePosition);
+    lWordArray[lNumberOfWords - 2] = lMessageLength << 3;
+    lWordArray[lNumberOfWords - 1] = lMessageLength >>> 29;
+    return lWordArray;
+  }
+  function yuWordToHex(lValue) {
+    var out = '';
+    for (var i = 0; i <= 3; i++) {
+      var byte = (lValue >>> (i * 8)) & 255;
+      out += ('0' + byte.toString(16)).slice(-2);
+    }
+    return out;
+  }
+  var x = yuConvertToWordArray(str);
+  var a = 0x67452301, b = 0xEFCDAB89, c = 0x98BADCFE, d = 0x10325476;
+  var S11 = 7, S12 = 12, S13 = 17, S14 = 22, S21 = 5, S22 = 9, S23 = 14, S24 = 20;
+  var S31 = 4, S32 = 11, S33 = 16, S34 = 23, S41 = 6, S42 = 10, S43 = 15, S44 = 21;
+  for (var k = 0; k < x.length; k += 16) {
+    var AA = a, BB = b, CC = c, DD = d;
+    a = yuFF(a, b, c, d, x[k + 0], S11, 0xD76AA478); d = yuFF(d, a, b, c, x[k + 1], S12, 0xE8C7B756);
+    c = yuFF(c, d, a, b, x[k + 2], S13, 0x242070DB); b = yuFF(b, c, d, a, x[k + 3], S14, 0xC1BDCEEE);
+    a = yuFF(a, b, c, d, x[k + 4], S11, 0xF57C0FAF); d = yuFF(d, a, b, c, x[k + 5], S12, 0x4787C62A);
+    c = yuFF(c, d, a, b, x[k + 6], S13, 0xA8304613); b = yuFF(b, c, d, a, x[k + 7], S14, 0xFD469501);
+    a = yuFF(a, b, c, d, x[k + 8], S11, 0x698098D8); d = yuFF(d, a, b, c, x[k + 9], S12, 0x8B44F7AF);
+    c = yuFF(c, d, a, b, x[k + 10], S13, 0xFFFF5BB1); b = yuFF(b, c, d, a, x[k + 11], S14, 0x895CD7BE);
+    a = yuFF(a, b, c, d, x[k + 12], S11, 0x6B901122); d = yuFF(d, a, b, c, x[k + 13], S12, 0xFD987193);
+    c = yuFF(c, d, a, b, x[k + 14], S13, 0xA679438E); b = yuFF(b, c, d, a, x[k + 15], S14, 0x49B40821);
+    a = yuGG(a, b, c, d, x[k + 1], S21, 0xF61E2562); d = yuGG(d, a, b, c, x[k + 6], S22, 0xC040B340);
+    c = yuGG(c, d, a, b, x[k + 11], S23, 0x265E5A51); b = yuGG(b, c, d, a, x[k + 0], S24, 0xE9B6C7AA);
+    a = yuGG(a, b, c, d, x[k + 5], S21, 0xD62F105D); d = yuGG(d, a, b, c, x[k + 10], S22, 0x02441453);
+    c = yuGG(c, d, a, b, x[k + 15], S23, 0xD8A1E681); b = yuGG(b, c, d, a, x[k + 4], S24, 0xE7D3FBC8);
+    a = yuGG(a, b, c, d, x[k + 9], S21, 0x21E1CDE6); d = yuGG(d, a, b, c, x[k + 14], S22, 0xC33707D6);
+    c = yuGG(c, d, a, b, x[k + 3], S23, 0xF4D50D87); b = yuGG(b, c, d, a, x[k + 8], S24, 0x455A14ED);
+    a = yuGG(a, b, c, d, x[k + 13], S21, 0xA9E3E905); d = yuGG(d, a, b, c, x[k + 2], S22, 0xFCEFA3F8);
+    c = yuGG(c, d, a, b, x[k + 7], S23, 0x676F02D9); b = yuGG(b, c, d, a, x[k + 12], S24, 0x8D2A4C8A);
+    a = yuHH(a, b, c, d, x[k + 5], S31, 0xFFFA3942); d = yuHH(d, a, b, c, x[k + 8], S32, 0x8771F681);
+    c = yuHH(c, d, a, b, x[k + 11], S33, 0x6D9D6122); b = yuHH(b, c, d, a, x[k + 14], S34, 0xFDE5380C);
+    a = yuHH(a, b, c, d, x[k + 1], S31, 0xA4BEEA44); d = yuHH(d, a, b, c, x[k + 4], S32, 0x4BDECFA9);
+    c = yuHH(c, d, a, b, x[k + 7], S33, 0xF6BB4B60); b = yuHH(b, c, d, a, x[k + 10], S34, 0xBEBFBC70);
+    a = yuHH(a, b, c, d, x[k + 13], S31, 0x289B7EC6); d = yuHH(d, a, b, c, x[k + 0], S32, 0xEAA127FA);
+    c = yuHH(c, d, a, b, x[k + 3], S33, 0xD4EF3085); b = yuHH(b, c, d, a, x[k + 6], S34, 0x04881D05);
+    a = yuHH(a, b, c, d, x[k + 9], S31, 0xD9D4D039); d = yuHH(d, a, b, c, x[k + 12], S32, 0xE6DB99E5);
+    c = yuHH(c, d, a, b, x[k + 15], S33, 0x1FA27CF8); b = yuHH(b, c, d, a, x[k + 2], S34, 0xC4AC5665);
+    a = yuII(a, b, c, d, x[k + 0], S41, 0xF4292244); d = yuII(d, a, b, c, x[k + 7], S42, 0x432AFF97);
+    c = yuII(c, d, a, b, x[k + 14], S43, 0xAB9423A7); b = yuII(b, c, d, a, x[k + 5], S44, 0xFC93A039);
+    a = yuII(a, b, c, d, x[k + 12], S41, 0x655B59C3); d = yuII(d, a, b, c, x[k + 3], S42, 0x8F0CCC92);
+    c = yuII(c, d, a, b, x[k + 10], S43, 0xFFEFF47D); b = yuII(b, c, d, a, x[k + 1], S44, 0x85845DD1);
+    a = yuII(a, b, c, d, x[k + 8], S41, 0x6FA87E4F); d = yuII(d, a, b, c, x[k + 15], S42, 0xFE2CE6E0);
+    c = yuII(c, d, a, b, x[k + 6], S43, 0xA3014314); b = yuII(b, c, d, a, x[k + 13], S44, 0x4E0811A1);
+    a = yuII(a, b, c, d, x[k + 4], S41, 0xF7537E82); d = yuII(d, a, b, c, x[k + 11], S42, 0xBD3AF235);
+    c = yuII(c, d, a, b, x[k + 2], S43, 0x2AD7D2BB); b = yuII(b, c, d, a, x[k + 9], S44, 0xEB86D391);
+    a = yuAddUnsigned(a, AA); b = yuAddUnsigned(b, BB); c = yuAddUnsigned(c, CC); d = yuAddUnsigned(d, DD);
+  }
+  return yuWordToHex(a) + yuWordToHex(b) + yuWordToHex(c) + yuWordToHex(d);
+}
