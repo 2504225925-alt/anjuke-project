@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 智能找房 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css">
+</head>
+<body>
+  <div id="yuHeader"></div>
+  <div class="yu-container" style="padding-top:30px">
+    <div class="yu-ai-chat">
+      <div class="yu-ai-head">
+        <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-chat"></use></svg></div>
+        <div><h2>AI 智能找房助手</h2><div style="font-size:12px;opacity:.85;position:relative"><span id="yuAiStatus">在线 · 基于大语言模型的房源推荐服务</span></div></div>
+      </div>
+      <div class="yu-ai-messages" id="yuMessages"></div>
+      <div class="yu-ai-quick" id="yuQuick">
+        <button data-q="我想在浑南区买一套三居室，预算200万左右">浑南三居 200万</button>
+        <button data-q="有没有近地铁的小户型？">近地铁小户型</button>
+        <button data-q="推荐几套精装修的学区房">学区房推荐</button>
+        <button data-q="预算100万以下有什么好房源？">100万以下房源</button>
+      </div>
+      <div class="yu-ai-input">
+        <input type="text" id="yuAiInput" placeholder="描述你的找房需求，例如：我想在沈河区买两居室，预算150万以内" autocomplete="off">
+        <button class="yu-btn yu-btn-primary" id="yuAiSend">发 送</button>
+      </div>
+    </div>
+    <p style="text-align:center;color:#9ca3af;font-size:12px;margin-top:14px">AI 回复由智能匹配算法生成，房源数据来自本站真实数据接口。如需接入在线大模型，请在 yu_ai.js 中配置 API。</p>
+  </div>
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js"></script>
+  <script src="js/yu_api.js"></script>
+  <script src="js/yu_ai.js"></script>
+</body>
+</html>
