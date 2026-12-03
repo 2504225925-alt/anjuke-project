@@ -247,3 +247,49 @@ table.yu-table { width:100%; border-collapse: collapse; }
   .yu-stat-grid { grid-template-columns: repeat(2,1fr); }
   .yu-chart-row { grid-template-columns: 1fr; }
 }
+
+/* ===== 安居客官网风格：顶部工具条 ===== */
+.yu-toolbar { background:#00a750; color:#fff; font-size:12px; }
+.yu-toolbar .yu-container { display:flex; justify-content:flex-end; align-items:center; gap:22px; height:30px; }
+.yu-toolbar a { color:#fff; }
+.yu-toolbar a:hover { text-decoration:underline; }
+/* 页头在工具条下 */
+.yu-header { background:#fff; border-bottom:1px solid #e8e8e8; }
+.yu-header-inner { height:64px; display:flex; align-items:center; gap:10px; }
+.yu-logo-sub { display:none; }
+.yu-nav { gap:14px; font-size:13px; white-space:nowrap; }
+.yu-nav a { padding:4px 2px; }
+/* hero tabs */
+.yu-hero-tabs { display:flex; gap:26px; margin-bottom:16px; font-size:16px; }
+.yu-hero-tabs a { color:#555; padding-bottom:6px; }
+.yu-hero-tabs a.active { color:var(--yu-primary); font-weight:700; border-bottom:2px solid var(--yu-primary); }
+/* 热门导购 */
+.yu-guide-wrap { display:grid; grid-template-columns: 1.6fr 1fr; gap:14px; }
+.yu-guide-main { position:relative; height:300px; border-radius:4px; overflow:hidden; }
+.yu-guide-main-item { position:absolute; inset:0; opacity:0; transition:opacity .6s; }
+.yu-guide-main-item.active { opacity:1; }
+.yu-guide-main-item img { width:100%; height:100%; object-fit:cover; }
+.yu-guide-mask { position:absolute; inset:auto 0 0 0; padding:36px 20px 16px; color:#fff;
+  background:linear-gradient(transparent, rgba(0,0,0,.7)); }
+.yu-guide-mask h3 { font-size:20px; margin-bottom:6px; }
+.yu-guide-mask p { font-size:13px; opacity:.9; }
+.yu-guide-side { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:10px; }
+.yu-guide-side-item { position:relative; border-radius:4px; overflow:hidden; }
+.yu-guide-side-item img { width:100%; height:100%; object-fit:cover; }
+.yu-guide-side-item span { position:absolute; inset:auto 0 0 0; padding:22px 8px 8px; color:#fff; font-size:12px;
+  background:linear-gradient(transparent, rgba(0,0,0,.7)); }
+/* 精选小区 */
+.yu-community-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px 16px; }
+.yu-community { display:block; border:1px solid var(--yu-border); border-radius:4px; overflow:hidden; background:#fff; transition:all .2s; }
+.yu-community:hover { border-color:var(--yu-primary); box-shadow:0 4px 14px rgba(0,0,0,.1); }
+.yu-community img { width:100%; height:150px; object-fit:cover; display:block; }
+.yu-community-info { padding:10px 12px 12px; }
+.yu-community-info h4 { font-size:15px; color:#222; margin-bottom:5px; }
+.yu-community-info p { font-size:12px; color:#888; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.yu-community-info span { color:var(--yu-accent); font-weight:700; font-size:14px; }
+/* 热点追踪 */
+.yu-news-list { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.yu-news { display:flex; gap:14px; padding:12px; border:1px solid var(--yu-border); border-radius:4px; background:#fff; }
+.yu-news img { width:150px; height:100px; object-fit:cover; border-radius:3px; flex-shrink:0; }
+.yu-news h4 { font-size:15px; margin-bottom:8px; color:#222; }
+.yu-news p { font-size:12px; color:#888; line-height:1.6; }
