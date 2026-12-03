@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>楼讯 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css?v=20261203b">
+</head>
+<body>
+  <div id="yuHeader"></div>
+  <div class="yu-channel-hero">
+    <div class="yu-container">
+      <h1>楼讯</h1>
+      <p>楼市动态、政策解读与最新房源资讯</p>
+    </div>
+  </div>
+  <div class="yu-container yu-channel-body">
+
+    <div class="yu-section-title"><h2>焦点资讯</h2></div>
+    <div class="yu-news-list" id="yuFocus"></div>
+    <div class="yu-section-title" style="margin-top:24px"><h2>市场动态</h2></div>
+    <div class="yu-news-list" id="yuMarket"></div>
+    <script>
+    (function(){
+      var a = [['沈阳楼市新政解读','多部门联合发布购房支持政策，涉及首付比例与贷款利率',26],['地铁3号线沿线楼盘受益','交通利好带动沿线房源关注度提升',27]];
+      document.getElementById('yuFocus').innerHTML = a.map(function(n){
+        return '<a class="yu-news" href="about.html"><img src="images/real_house'+n[2]+'.jpg" alt="资讯"><div><h4>'+n[0]+'</h4><p>'+n[1]+'</p></div></a>';
+      }).join('');
+      var b = [['上周二手房成交数据','全市成交套数环比上涨8%，刚需房源为主',28],['新房市场供应量增加','多个纯新盘即将入市，产品类型丰富',29]];
+      document.getElementById('yuMarket').innerHTML = b.map(function(n){
+        return '<a class="yu-news" href="list.html"><img src="images/real_house'+n[2]+'.jpg" alt="资讯"><div><h4>'+n[0]+'</h4><p>'+n[1]+'</p></div></a>';
+      }).join('');
+    })();
+    </script>  </div>
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js?v=20261203b"></script>
+  <script src="js/yu_api.js?v=20261203b"></script>
+  <script>yuRenderHeader('楼讯'); yuRenderFooter();</script>
+</body>
+</html>
