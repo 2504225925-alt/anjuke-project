@@ -50,4 +50,45 @@ document.querySelectorAll('[data-kw]').forEach(function (a) {
   if (res.code === 0) box.innerHTML = res.data.list.map(yuRenderCard).join('');
   var res2 = await yuApi.getHouses({ page: 1, size: 4, sort: 'priceDesc' });
   document.getElementById('yuDistrictHouses').innerHTML = res2.data.list.map(yuRenderCard).join('');
+
+  // 精选小区（真实照片 + 均价，参照官网）
+  var communities = [
+    ['美林园', '甘井子 美林园 2003年竣工', '8347元/㎡', 1],
+    ['福佳新城', '甘井子 前关 2018年竣工', '7303元/㎡', 2],
+    ['万科魅力之城', '甘井子 革镇堡 2009年竣工', '10605元/㎡', 3],
+    ['华发新城', '旅顺口 世界和平公园 2012年竣工', '6221元/㎡', 4],
+    ['侯一小区', '沙河口 侯家沟 1992年竣工', '9696元/㎡', 5],
+    ['景源名郡', '庄河 南城区 2009年竣工', '5313元/㎡', 6],
+    ['海湾城', '开发区 滨海路 2017年竣工', '11672元/㎡', 7],
+    ['杏花碧浪园', '中山 老虎滩 2002年竣工', '13082元/㎡', 8]
+  ];
+  var cbox = document.getElementById('yuCommunities');
+  if (cbox) cbox.innerHTML = communities.map(function (c) {
+    return '<a class="yu-community" href="list.html?kw=' + encodeURIComponent(c[0]) + '">' +
+      '<img src="images/real_house' + c[3] + '.jpg" alt="' + c[0] + '">' +
+      '<div class="yu-community-info"><h4>' + c[0] + '</h4><p>' + c[1] + '</p><span>' + c[2] + '</span></div></a>';
+  }).join('');
+
+  // 热点追踪（带图资讯列表）
+  var news = [
+    ['推窗即山海，一席藏风华 亿海圣居', '高新芯山海相依，建面约130-173㎡宽境空间', 9],
+    ['东港地铁口精装现房 绿城桂语朝阳', '建面约42-58㎡ LOFT公寓，地铁上盖精品房源', 10]
+  ];
+  var nbox = document.getElementById('yuNews');
+  if (nbox) nbox.innerHTML = news.map(function (n) {
+    return '<a class="yu-news" href="list.html"><img src="images/real_house' + n[2] + '.jpg" alt="资讯"><div><h4>' + n[0] + '</h4><p>' + n[1] + '</p></div></a>';
+  }).join('');
+})();
+
+// ---------- 热门导购轮播 ----------
+(function () {
+  var box = document.getElementById('yuGuideMain');
+  if (!box) return;
+  var items = box.querySelectorAll('.yu-guide-main-item');
+  var idx = 0;
+  setInterval(function () {
+    items[idx].classList.remove('active');
+    idx = (idx + 1) % items.length;
+    items[idx].classList.add('active');
+  }, 4000);
 })();
