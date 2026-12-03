@@ -293,3 +293,30 @@ table.yu-table { width:100%; border-collapse: collapse; }
 .yu-news img { width:150px; height:100px; object-fit:cover; border-radius:3px; flex-shrink:0; }
 .yu-news h4 { font-size:15px; margin-bottom:8px; color:#222; }
 .yu-news p { font-size:12px; color:#888; line-height:1.6; }
+
+/* ===== 栏目页通用样式 ===== */
+.yu-channel-hero { background:#00a750; color:#fff; padding:36px 0; }
+.yu-channel-hero h1 { font-size:32px; margin-bottom:8px; }
+.yu-channel-hero p { font-size:15px; opacity:.9; }
+.yu-channel-body { padding-top:24px; padding-bottom:40px; min-height:600px; }
+/* 房产研究院数据卡片 */
+.yu-research-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.yu-research-card { background:#fff; border:1px solid var(--yu-border); border-radius:4px; padding:22px; }
+.yu-research-card h4 { font-size:14px; color:#666; margin-bottom:10px; }
+.yu-research-card strong { font-size:26px; color:var(--yu-primary); display:block; margin-bottom:6px; }
+.yu-research-card p { font-size:12px; color:#999; }
+/* 房价表格 */
+.yu-price-table { background:#fff; border:1px solid var(--yu-border); border-radius:4px; overflow:hidden; }
+.yu-price-row { display:grid; grid-template-columns:1fr 1fr 1fr 60px; padding:14px 20px; border-bottom:1px solid #f0f0f0; font-size:14px; }
+.yu-price-row:last-child { border-bottom:none; }
+.yu-price-head { background:#f8f9fa; font-weight:700; color:#333; }
+/* 问答列表 */
+.yu-qa-list { background:#fff; border:1px solid var(--yu-border); border-radius:4px; }
+.yu-qa { padding:18px 22px; border-bottom:1px solid #f0f0f0; }
+.yu-qa:last-child { border-bottom:none; }
+.yu-qa h4 { font-size:15px; color:var(--yu-primary); margin-bottom:8px; }
+.yu-qa p { font-size:13px; color:#555; line-height:1.8; }
+/* 页脚热门导航 */
+.yu-footer-links { border-top:1px solid #e5e5e5; padding:16px 0; }
+.yu-footer-links-row { display:flex; flex-wrap:wrap; gap:12px 18px; font-size:12px; color:#999; margin-bottom:10px; }
+.yu-footer-links-row strong { color:#666; }
