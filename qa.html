@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>问答 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css?v=20261203b">
+</head>
+<body>
+  <div id="yuHeader"></div>
+  <div class="yu-channel-hero">
+    <div class="yu-container">
+      <h1>问答</h1>
+      <p>购房疑问，专业解答——买房租房问题一站解决</p>
+    </div>
+  </div>
+  <div class="yu-container yu-channel-body">
+
+    <div class="yu-section-title"><h2>热门问题</h2></div>
+    <div class="yu-qa-list">
+      <div class="yu-qa"><h4>Q：首付比例是多少？如何计算？</h4><p>A：首套住房首付比例一般为20%-30%，具体以当地政策和银行要求为准。首付=房屋总价×首付比例。</p></div>
+      <div class="yu-qa"><h4>Q：二手房交易需要缴纳哪些税费？</h4><p>A：主要包括契税、增值税、个人所得税等。满五唯一的房源可免征增值税和个税。</p></div>
+      <div class="yu-qa"><h4>Q：如何判断房源是否真实？</h4><p>A：选择平台认证经纪人，实地看房核实产权证，警惕明显低于市场价的房源。</p></div>
+      <div class="yu-qa"><h4>Q：租房需要注意什么？</h4><p>A：核实房东身份与产权、明确租金包含项目、检查房屋设施、签订正规租赁合同。</p></div>
+    </div>
+    <div class="yu-section-title" style="margin-top:24px"><h2>相关资讯</h2></div>
+    <div class="yu-news-list" id="yuQaNews"></div>
+    <script>
+    (function(){
+      var n = [['首次购房全流程指南','从看房到交房，一步步教你完成购房',14],['二手房过户手续清单','这些材料提前准备好，过户更顺利',15]];
+      document.getElementById('yuQaNews').innerHTML = n.map(function(x){
+        return '<a class="yu-news" href="about.html"><img src="images/real_house'+x[2]+'.jpg" alt="资讯"><div><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div></a>';
+      }).join('');
+    })();
+    </script>  </div>
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js?v=20261203b"></script>
+  <script src="js/yu_api.js?v=20261203b"></script>
+  <script>yuRenderHeader('问答'); yuRenderFooter();</script>
+</body>
+</html>
