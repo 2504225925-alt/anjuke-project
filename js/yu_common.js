@@ -67,16 +67,18 @@ function yuRenderHeader(active) {
     ? '<div class="yu-header-actions"><a href="profile.html" class="yu-user-chip"><span class="yu-avatar-sm">' + user.nickname.charAt(0) + '</span>' + user.nickname + '</a><a href="admin.html" class="yu-btn yu-btn-outline yu-btn-sm">后台管理</a><button class="yu-btn yu-btn-sm" style="background:#f1f5f9;color:#475569" onclick="yuLogout()">退出</button></div>'
     : '<div class="yu-header-actions"><a href="login.html" class="yu-btn yu-btn-outline yu-btn-sm">登录</a><a href="register.html" class="yu-btn yu-btn-primary yu-btn-sm">注册</a></div>';
   var nav = [
-    ['index.html', '首页'], ['list.html', '二手房'], ['rent.html', '租房'],
-    ['ai.html', 'AI 找房'], ['about.html', '关于我们']
+    ['index.html', '首页'], ['list.html?sort=newest', '新房'], ['list.html', '二手房'], ['rent.html', '租房'],
+    ['list.html?kw=商铺', '商铺写字楼'], ['about.html', '装修'], ['about.html', '楼讯'],
+    ['about.html', '房产研究院'], ['list.html', '房价'], ['ai.html', '问答']
   ];
   var navHtml = nav.map(function (item) {
     var cls = (active === item[1]) ? ' class="active"' : '';
     return '<a href="' + item[0] + '"' + cls + '>' + item[1] + '</a>';
   }).join('');
-  var html =
+  var toolHtml = '<div class="yu-toolbar"><div class="yu-container"><span>投诉电话：4006209008</span><a href="javascript:;">新房推广</a><a href="javascript:;">中国网络经纪人</a><a href="javascript:;">云店通</a><a href="javascript:;">下载APP</a></div></div>';
+  var html = toolHtml +
     '<header class="yu-header"><div class="yu-container yu-header-inner">' +
-    '<a href="index.html" class="yu-logo"><span class="yu-logo-icon">安</span>安居客<span class="yu-logo-sub">房地产租售服务平台</span></a>' +
+    '<a href="index.html" class="yu-logo"><span class="yu-logo-icon">安</span>安居客</a>' +
     '<a href="javascript:;" class="yu-city" title="切换城市">沈阳 <span style="font-size:10px">▾</span></a>' +
     '<nav class="yu-nav">' + navHtml + '</nav>' + actions +
     '</div></header>';
@@ -93,7 +95,11 @@ function yuRenderFooter() {
     '<div><h4>关于我们</h4><a href="about.html">公司简介</a><br><a href="about.html">加入我们</a><br><a href="about.html">联系我们</a></div>' +
     '<div><h4>帮助中心</h4><a href="about.html">新手指南</a><br><a href="about.html">常见问题</a><br><a href="about.html">意见反馈</a></div>' +
     '<div><h4>法律声明</h4><a href="about.html">隐私政策</a><br><a href="about.html">用户协议</a><br><a href="about.html">房源发布规范</a></div>' +
-    '</div><div class="yu-footer-bottom">Copyright © 2026 安居客仿制项目 · 于桐彬 24003150115 · 仅用于课程设计</div>' +
+    '</div><div class="yu-footer-links">' +
+    '<div class="yu-footer-links-row"><strong>热门导航</strong>' +
+    '<a href="list.html?sort=newest">新楼盘大全</a><a href="list.html">二手房小区大全</a><a href="javascript:;">热门房产网</a><a href="list.html">热门房价</a><a href="list.html?sort=newest">热门新房</a><a href="javascript:;">热门写字楼</a><a href="javascript:;">热门商铺</a></div>' +
+    '<div class="yu-footer-links-row"><a href="list.html?kw=万科">万科魅力之城</a><a href="list.html?kw=金地">金地格调</a><a href="list.html?kw=中海">中海寰宇天下</a><a href="list.html?kw=华发">华发新城</a><a href="list.html?kw=保利">保利天禧</a><a href="list.html?kw=龙湖">龙湖天屿</a></div></div>' +
+    '<div class="yu-footer-bottom">Copyright © 2026 安居客仿制项目 · 于桐彬 24003150115 · 仅用于课程设计</div>' +
     '</div></footer>' +
     '<div class="yu-back-top" id="yuBackTop" title="返回顶部">' + yuIcon('arrow') + '</div>';
   var box = document.getElementById('yuFooter');
