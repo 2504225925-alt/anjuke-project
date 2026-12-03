@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>装修 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css?v=20261203b">
+</head>
+<body>
+  <div id="yuHeader"></div>
+  <div class="yu-channel-hero">
+    <div class="yu-container">
+      <h1>装修</h1>
+      <p>装修灵感、设计案例与本地装修公司推荐</p>
+    </div>
+  </div>
+  <div class="yu-container yu-channel-body">
+
+    <div class="yu-section-title"><h2>装修案例</h2></div>
+    <div class="yu-card-grid" id="yuDecorCases"></div>
+    <div class="yu-section-title" style="margin-top:24px"><h2>装修攻略</h2></div>
+    <div class="yu-news-list" id="yuDecorTips"></div>
+    <script>
+    (function(){
+      var cases = [['现代简约三居','89㎡ · 全包12万 · 沈阳本土设计',31],['北欧风两居','70㎡ · 半包6万 · 清新自然',32],['新中式四居','140㎡ · 全包25万 · 品质生活',33],['美式田园风','110㎡ · 半包9万 · 温馨舒适',34]];
+      document.getElementById('yuDecorCases').innerHTML = cases.map(function(c){
+        return '<a class="yu-card" href="about.html"><img class="yu-card-img" src="images/real_house'+c[2]+'.jpg" alt="装修案例"><div class="yu-card-body"><div class="yu-card-title">'+c[0]+'</div><div class="yu-card-meta">'+c[1]+'</div></div></a>';
+      }).join('');
+      var tips = [['小户型装修5个显大技巧','合理利用镜面与收纳，让小空间更通透',35],['装修避坑指南：水电改造','水电是隐蔽工程，这些细节一定要注意',10]];
+      document.getElementById('yuDecorTips').innerHTML = tips.map(function(n){
+        return '<a class="yu-news" href="about.html"><img src="images/real_house'+n[2]+'.jpg" alt="攻略"><div><h4>'+n[0]+'</h4><p>'+n[1]+'</p></div></a>';
+      }).join('');
+    })();
+    </script>  </div>
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js?v=20261203b"></script>
+  <script src="js/yu_api.js?v=20261203b"></script>
+  <script>yuRenderHeader('装修'); yuRenderFooter();</script>
+</body>
+</html>
