@@ -76,7 +76,8 @@ function yuRenderHeader(active) {
   }).join('');
   var html =
     '<header class="yu-header"><div class="yu-container yu-header-inner">' +
-    '<a href="index.html" class="yu-logo"><span class="yu-logo-icon">寓</span>安居<span class="yu-logo-orange">客</span></a>' +
+    '<a href="index.html" class="yu-logo"><span class="yu-logo-icon">安</span>安居客<span class="yu-logo-sub">房地产租售服务平台</span></a>' +
+    '<a href="javascript:;" class="yu-city" title="切换城市">沈阳 <span style="font-size:10px">▾</span></a>' +
     '<nav class="yu-nav">' + navHtml + '</nav>' + actions +
     '</div></header>';
   var box = document.getElementById('yuHeader');
