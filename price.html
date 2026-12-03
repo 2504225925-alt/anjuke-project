@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>房价 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css?v=20261203b">
+</head>
+<body>
+  <div id="yuHeader"></div>
+  <div class="yu-channel-hero">
+    <div class="yu-container">
+      <h1>房价</h1>
+      <p>各区域房价行情，助你把握市场脉搏</p>
+    </div>
+  </div>
+  <div class="yu-container yu-channel-body">
+
+    <div class="yu-section-title"><h2>各区域二手房均价</h2></div>
+    <div class="yu-price-table">
+      <div class="yu-price-row yu-price-head"><span>区域</span><span>均价</span><span>环比</span><span>趋势</span></div>
+      <div class="yu-price-row"><span>沈河区</span><span>11,240 元/㎡</span><span style="color:#e74c3c">+1.5%</span><span>↑</span></div>
+      <div class="yu-price-row"><span>和平区</span><span>12,680 元/㎡</span><span style="color:#e74c3c">+0.8%</span><span>↑</span></div>
+      <div class="yu-price-row"><span>皇姑区</span><span>9,530 元/㎡</span><span style="color:#27ae60">-0.3%</span><span>↓</span></div>
+      <div class="yu-price-row"><span>铁西区</span><span>8,760 元/㎡</span><span style="color:#e74c3c">+0.5%</span><span>↑</span></div>
+      <div class="yu-price-row"><span>浑南区</span><span>10,890 元/㎡</span><span style="color:#e74c3c">+2.1%</span><span>↑</span></div>
+    </div>
+    <div class="yu-section-title" style="margin-top:24px"><h2>房价资讯</h2></div>
+    <div class="yu-news-list" id="yuPriceNews"></div>
+    <script>
+    (function(){
+      var n = [['房贷利率下调，购房成本降低','首套住房商业贷款利率下调，月供压力减轻',12],['二手房挂牌量变化分析','市场供需关系逐步改善，议价空间收窄',13]];
+      document.getElementById('yuPriceNews').innerHTML = n.map(function(x){
+        return '<a class="yu-news" href="about.html"><img src="images/real_house'+x[2]+'.jpg" alt="资讯"><div><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div></a>';
+      }).join('');
+    })();
+    </script>  </div>
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js?v=20261203b"></script>
+  <script src="js/yu_api.js?v=20261203b"></script>
+  <script>yuRenderHeader('房价'); yuRenderFooter();</script>
+</body>
+</html>
