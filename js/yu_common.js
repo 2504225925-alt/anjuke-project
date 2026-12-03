@@ -67,9 +67,9 @@ function yuRenderHeader(active) {
     ? '<div class="yu-header-actions"><a href="profile.html" class="yu-user-chip"><span class="yu-avatar-sm">' + user.nickname.charAt(0) + '</span>' + user.nickname + '</a><a href="admin.html" class="yu-btn yu-btn-outline yu-btn-sm">后台管理</a><button class="yu-btn yu-btn-sm" style="background:#f1f5f9;color:#475569" onclick="yuLogout()">退出</button></div>'
     : '<div class="yu-header-actions"><a href="login.html" class="yu-btn yu-btn-outline yu-btn-sm">登录</a><a href="register.html" class="yu-btn yu-btn-primary yu-btn-sm">注册</a></div>';
   var nav = [
-    ['index.html', '首页'], ['list.html?sort=newest', '新房'], ['list.html', '二手房'], ['rent.html', '租房'],
-    ['list.html?kw=商铺', '商铺写字楼'], ['about.html', '装修'], ['about.html', '楼讯'],
-    ['about.html', '房产研究院'], ['list.html', '房价'], ['ai.html', '问答']
+    ['index.html', '首页'], ['new_house.html', '新房'], ['list.html', '二手房'], ['rent.html', '租房'],
+    ['shop_office.html', '商铺写字楼'], ['decoration.html', '装修'], ['news.html', '楼讯'],
+    ['research.html', '房产研究院'], ['price.html', '房价'], ['qa.html', '问答']
   ];
   var navHtml = nav.map(function (item) {
     var cls = (active === item[1]) ? ' class="active"' : '';
