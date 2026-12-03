@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- 姓名：于桐彬  学号：24003150115  时间：2026年12月 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>房产研究院 - 安居客</title>
+  <link rel="stylesheet" href="css/yu_anju.css?v=20261203b">
+</head>
+<body>
+  <div id="yuHeader"></div>
+  <div class="yu-channel-hero">
+    <div class="yu-container">
+      <h1>房产研究院</h1>
+      <p>用数据读懂楼市——房价走势、区域分析与市场报告</p>
+    </div>
+  </div>
+  <div class="yu-container yu-channel-body">
+
+    <div class="yu-section-title"><h2>数据看板</h2></div>
+    <div class="yu-research-cards">
+      <div class="yu-research-card"><h4>沈阳二手房均价</h4><strong>9,860 元/㎡</strong><p>环比上月 +1.2%</p></div>
+      <div class="yu-research-card"><h4>在售房源总量</h4><strong>12 套</strong><p>数据实时更新</p></div>
+      <div class="yu-research-card"><h4>热门区域</h4><strong>浑南区</strong><p>关注度最高</p></div>
+    </div>
+    <div class="yu-section-title" style="margin-top:24px"><h2>研究报告</h2></div>
+    <div class="yu-news-list" id="yuReports"></div>
+    <script>
+    (function(){
+      var r = [['2026年沈阳楼市半年报','从成交量、价格、区域三维度分析上半年市场表现',30],['浑南区购房需求分析','改善型需求占比提升，三居户型最受青睐',11]];
+      document.getElementById('yuReports').innerHTML = r.map(function(n){
+        return '<a class="yu-news" href="about.html"><img src="images/real_house'+n[2]+'.jpg" alt="报告"><div><h4>'+n[0]+'</h4><p>'+n[1]+'</p></div></a>';
+      }).join('');
+    })();
+    </script>  </div>
+  <div id="yuFooter"></div>
+  <script src="js/yu_common.js?v=20261203b"></script>
+  <script src="js/yu_api.js?v=20261203b"></script>
+  <script>yuRenderHeader('房产研究院'); yuRenderFooter();</script>
+</body>
+</html>
