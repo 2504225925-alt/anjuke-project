@@ -3,16 +3,17 @@
  * 安居客网站仿制项目 - 全站样式表
  */
 :root {
-  --yu-primary: #2563eb;
-  --yu-primary-dark: #1d4ed8;
-  --yu-accent: #f97316;
+  --yu-primary: #0a6dd9;
+  --yu-primary-dark: #0857b0;
+  --yu-accent: #ff6600;
   --yu-text: #1f2937;
   --yu-text-light: #6b7280;
-  --yu-bg: #f5f7fa;
+  --yu-bg: #ffffff;
   --yu-white: #ffffff;
-  --yu-border: #e5e7eb;
+  --yu-border: #e8e8e8;
   --yu-radius: 10px;
   --yu-shadow: 0 4px 20px rgba(0,0,0,.08);
+  --yu-green: #00a750;
   --yu-max: 1200px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,10 +29,13 @@ svg.yu-icon { width: 20px; height: 20px; fill: currentColor; vertical-align: mid
 /* ============ 页头 ============ */
 .yu-header { background: var(--yu-white); box-shadow: 0 1px 6px rgba(0,0,0,.06); position: sticky; top: 0; z-index: 100; }
 .yu-header-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-.yu-logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 800; color: var(--yu-primary); letter-spacing: -1px; }
-.yu-logo .yu-logo-icon { width: 34px; height: 34px; background: var(--yu-primary); color:#fff; border-radius: 8px; display:flex; align-items:center; justify-content:center; font-size:20px; }
-.yu-logo span.yu-logo-orange { color: var(--yu-accent); }
-.yu-nav { display: flex; gap: 30px; align-items: center; }
+.yu-logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 800; color: var(--yu-green); letter-spacing: -1px; }
+.yu-logo .yu-logo-icon { width: 34px; height: 34px; background: var(--yu-green); color:#fff; border-radius: 8px; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.yu-logo span.yu-logo-orange { color: var(--yu-green); }
+.yu-logo-sub { font-size:12px; color:#999; font-weight:400; margin-left:6px; letter-spacing:0; }
+.yu-city { font-size:14px; color:#333; margin-left:10px; padding:4px 10px; border:1px solid var(--yu-border); border-radius:3px; white-space:nowrap; }
+.yu-city:hover { color:var(--yu-primary); border-color:var(--yu-primary); }
+.yu-nav { display: flex; gap: 24px; align-items: center; margin-left: 20px; }
 .yu-nav a { font-size: 15px; color: #374151; position: relative; padding: 8px 0; transition: color .25s; }
 .yu-nav a:hover, .yu-nav a.active { color: var(--yu-primary); }
 .yu-nav a.active::after { content:""; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--yu-primary); border-radius:3px; }
@@ -48,21 +52,21 @@ svg.yu-icon { width: 20px; height: 20px; fill: currentColor; vertical-align: mid
 .yu-user-chip .yu-avatar-sm { width: 28px; height: 28px; border-radius: 50%; background: var(--yu-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; }
 
 /* ============ 首页 Banner ============ */
-.yu-hero { position: relative; height: 420px; background: linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#3b82f6 100%); overflow: hidden; }
-.yu-hero-canvas { position: absolute; inset: 0; }
+.yu-hero { position: relative; height: 320px; background: #ffffff; border-bottom: 1px solid var(--yu-border); overflow: hidden; }
+.yu-hero-canvas { position: absolute; inset: 0; display: none; }
 .yu-hero-inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; }
-.yu-hero-title { color: #fff; font-size: 42px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 12px rgba(0,0,0,.2); }
-.yu-hero-sub { color: rgba(255,255,255,.85); font-size: 18px; margin: 14px 0 28px; }
-.yu-search-box { display: flex; background: #fff; border-radius: 10px; padding: 6px; max-width: 760px; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.yu-hero-title { color: #222; font-size: 30px; font-weight: 700; letter-spacing: 0; }
+.yu-hero-sub { color: #666; font-size: 15px; margin: 10px 0 20px; }
+.yu-search-box { display: flex; background: #fff; border-radius: 4px; padding: 5px; max-width: 720px; border: 2px solid var(--yu-primary); }
 .yu-search-box input { flex: 1; border: none; outline: none; padding: 12px 16px; font-size: 15px; font-family: inherit; }
 .yu-search-box select { border: none; outline: none; padding: 0 12px; font-size: 14px; color: var(--yu-text); background:#fff; font-family: inherit; }
 .yu-search-box button { border-radius: 6px; padding: 0 28px; }
-.yu-hero-hot { margin-top: 14px; color: rgba(255,255,255,.8); font-size: 13px; }
-.yu-hero-hot a { color: #fff; margin-right: 14px; border-bottom: 1px dotted rgba(255,255,255,.6); }
-.yu-slide-wrap { position: absolute; right: 0; top: 0; width: 46%; height: 100%; z-index: 1; }
+.yu-hero-hot { margin-top: 12px; color: #888; font-size: 13px; }
+.yu-hero-hot a { color: var(--yu-primary); margin-right: 14px; }
+.yu-slide-wrap { position: absolute; right: 40px; top: 40px; width: 320px; height: 200px; z-index: 1; border-radius: 4px; overflow: hidden; }
 .yu-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; background-size: cover; background-position: center; }
 .yu-slide.active { opacity: .9; }
-.yu-slide-dots { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 3; }
+.yu-slide-dots { position: absolute; bottom: 10px; right: 60px; display: flex; gap: 8px; z-index: 3; }
 .yu-slide-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; }
 .yu-slide-dot.active { background: #fff; width: 26px; border-radius: 5px; animation: yuPulse 1.5s infinite; }
 @keyframes yuPulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
@@ -71,22 +75,25 @@ svg.yu-icon { width: 20px; height: 20px; fill: currentColor; vertical-align: mid
 .yu-section { padding: 46px 0; }
 .yu-section-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
 .yu-section-title h2 { font-size: 26px; font-weight: 700; }
-.yu-section-title h2::before { content:""; display:inline-block; width:5px; height:22px; background:var(--yu-accent); border-radius:3px; margin-right:10px; vertical-align:-3px; }
+.yu-section-title h2::before { content:""; display:inline-block; width:4px; height:20px; background:var(--yu-primary); margin-right:8px; vertical-align:-2px; }
 .yu-section-title a { color: var(--yu-text-light); font-size: 14px; }
 .yu-section-title a:hover { color: var(--yu-primary); }
 
 /* ============ 快捷入口 ============ */
-.yu-quick { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; margin-top: -34px; position: relative; z-index: 5; }
-.yu-quick-item { background:#fff; border-radius: var(--yu-radius); padding: 22px 10px; text-align:center; box-shadow: var(--yu-shadow); transition: transform .3s ease; cursor:pointer; }
-.yu-quick-item:hover { transform: translateY(-6px); }
-.yu-quick-icon { width: 48px; height: 48px; border-radius: 14px; display:flex; align-items:center; justify-content:center; margin: 0 auto 10px; font-size: 22px; color:#fff; }
+.yu-hot-cities { background:#fff; border:1px solid var(--yu-border); padding:12px 16px; margin-top:16px; font-size:13px; color:#888; }
+.yu-hot-cities a { color:var(--yu-primary); margin-right:16px; }
+.yu-hot-cities a:hover { text-decoration:underline; }
+.yu-quick { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-top: -28px; position: relative; z-index: 5; }
+.yu-quick-item { background:#fff; border: 1px solid var(--yu-border); border-radius: 4px; padding: 18px 10px; text-align:center; transition: all .2s; cursor:pointer; }
+.yu-quick-item:hover { border-color: var(--yu-primary); color: var(--yu-primary); }
+.yu-quick-icon { width: 42px; height: 42px; border-radius: 8px; display:flex; align-items:center; justify-content:center; margin: 0 auto 10px; font-size: 22px; color:#fff; }
 .yu-quick-item p { font-size: 14px; font-weight: 600; }
 
 /* ============ 房源卡片 ============ */
 .yu-card-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
-.yu-card { background: #fff; border-radius: var(--yu-radius); overflow: hidden; box-shadow: var(--yu-shadow); transition: all .3s ease; cursor: pointer; border: 1px solid transparent; }
-.yu-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,.14); border-color: var(--yu-primary); }
-.yu-card-img { width: 100%; height: 170px; object-fit: cover; background: #eef2f7; }
+.yu-card { background: #fff; border-radius: 4px; overflow: hidden; transition: all .2s; cursor: pointer; border: 1px solid var(--yu-border); }
+.yu-card:hover { border-color: var(--yu-primary); box-shadow: 0 4px 14px rgba(0,0,0,.1); }
+.yu-card-img { width: 100%; height: 160px; object-fit: cover; background: #eef2f7; }
 .yu-card-body { padding: 14px 16px 18px; }
 .yu-card-title { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
 .yu-card-meta { color: var(--yu-text-light); font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
