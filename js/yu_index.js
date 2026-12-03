@@ -29,40 +29,6 @@ yuRenderFooter();
   document.getElementById('yuSlideWrap').addEventListener('mouseleave', function () { timer = setInterval(yuNext, 3500); });
 })();
 
-// ---------- Canvas 粒子背景动画（动画 3） ----------
-(function () {
-  var canvas = document.getElementById('yuCanvas');
-  var ctx = canvas.getContext('2d');
-  var w, h, particles = [];
-  function yuResize() {
-    w = canvas.width = canvas.offsetWidth;
-    h = canvas.height = canvas.offsetHeight;
-  }
-  yuResize();
-  window.addEventListener('resize', yuResize);
-  for (var i = 0; i < 60; i++) {
-    particles.push({
-      x: Math.random() * w, y: Math.random() * h,
-      r: Math.random() * 2 + 1,
-      vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4
-    });
-  }
-  function yuDraw() {
-    ctx.clearRect(0, 0, w, h);
-    particles.forEach(function (p) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      ctx.fill();
-    });
-    requestAnimationFrame(yuDraw);
-  }
-  yuDraw();
-})();
-
 // ---------- 搜索与热门关键词 ----------
 document.getElementById('yuSearchForm').addEventListener('submit', function (e) {
   e.preventDefault();
