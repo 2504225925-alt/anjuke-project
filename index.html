@@ -14,7 +14,6 @@
   <div id="yuHeader"></div>
 
   <section class="yu-hero">
-    <canvas class="yu-hero-canvas" id="yuCanvas"></canvas>
     <div class="yu-slide-wrap" id="yuSlideWrap">
       <div class="yu-slide active" style="background-image:url(images/house6.svg)"></div>
       <div class="yu-slide" style="background-image:url(images/house2.svg)"></div>
@@ -22,24 +21,25 @@
     </div>
     <div class="yu-slide-dots" id="yuDots"></div>
     <div class="yu-container yu-hero-inner">
-      <h1 class="yu-hero-title">安心找房 · 居家无忧</h1>
-      <p class="yu-hero-sub">海量真实房源，智能匹配你的理想之家</p>
+      <h1 class="yu-hero-title">安居客 · 找房租房买房</h1>
+      <p class="yu-hero-sub">海量真实房源信息，帮你找到理想之家</p>
       <form class="yu-search-box" id="yuSearchForm">
-        <input type="text" id="yuKeyword" placeholder="输入小区、区域或关键词，如：浑南 学区房" autocomplete="off">
+        <input type="text" id="yuKeyword" placeholder="请输入小区、区域或关键词（如：浑南 学区房）" autocomplete="off">
         <select id="yuHeroDistrict"><option value="">全部区域</option><option>沈河区</option><option>和平区</option><option>皇姑区</option><option>铁西区</option><option>浑南区</option><option>于洪区</option></select>
         <button class="yu-btn yu-btn-accent" type="submit" id="yuSearchBtn">搜 索</button>
       </form>
+      <div class="yu-hot-cities">热门城市：<a href="javascript:;">北京</a><a href="javascript:;">上海</a><a href="javascript:;">广州</a><a href="javascript:;">深圳</a><a href="javascript:;">杭州</a><a href="javascript:;">天津</a><a href="javascript:;">南京</a><a href="javascript:;">沈阳</a></div>
       <div class="yu-hero-hot">热门搜索：<a href="javascript:;" data-kw="学区房">学区房</a><a href="javascript:;" data-kw="地铁">近地铁</a><a href="javascript:;" data-kw="精装修">精装修</a><a href="javascript:;" data-kw="两居">两居室</a></div>
     </div>
   </section>
 
   <div class="yu-container">
     <div class="yu-quick" id="yuQuick">
-      <div class="yu-quick-item" onclick="location.href='list.html'"><div class="yu-quick-icon" style="background:#2563eb"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-home"></use></svg></div><p>二手房</p></div>
-      <div class="yu-quick-item" onclick="location.href='rent.html'"><div class="yu-quick-icon" style="background:#f97316"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-layout"></use></svg></div><p>租房</p></div>
-      <div class="yu-quick-item" onclick="location.href='ai.html'"><div class="yu-quick-icon" style="background:#7c3aed"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-chat"></use></svg></div><p>AI 找房</p></div>
-      <div class="yu-quick-item" onclick="location.href='list.html?sort=newest'"><div class="yu-quick-icon" style="background:#10b981"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-area"></use></svg></div><p>新房</p></div>
-      <div class="yu-quick-item" onclick="location.href='profile.html'"><div class="yu-quick-icon" style="background:#ef4444"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-user"></use></svg></div><p>我的收藏</p></div>
+      <div class="yu-quick-item" onclick="location.href='list.html'"><div class="yu-quick-icon" style="background:var(--yu-primary)"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-home"></use></svg></div><p>二手房</p></div>
+      <div class="yu-quick-item" onclick="location.href='rent.html'"><div class="yu-quick-icon" style="background:var(--yu-primary)"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-layout"></use></svg></div><p>租房</p></div>
+      <div class="yu-quick-item" onclick="location.href='ai.html'"><div class="yu-quick-icon" style="background:var(--yu-primary)"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-chat"></use></svg></div><p>AI 找房</p></div>
+      <div class="yu-quick-item" onclick="location.href='list.html?sort=newest'"><div class="yu-quick-icon" style="background:var(--yu-primary)"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-area"></use></svg></div><p>新房</p></div>
+      <div class="yu-quick-item" onclick="location.href='profile.html'"><div class="yu-quick-icon" style="background:var(--yu-primary)"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-user"></use></svg></div><p>我的收藏</p></div>
     </div>
 
     <section class="yu-section">
