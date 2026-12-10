@@ -34,3 +34,8 @@ project/
 - 数据请求统一通过 `yu_api.js`，响应格式 `{ code, message, data }`。
 - 图片、图标、字体全部本地存放，禁止 CDN 与带文字截图充当图片。
 - Git 提交信息使用 Conventional Commits：`feat:`、`fix:`、`docs:`、`style:` 等。
+
+## 四、字体与静态资源说明
+- 字体：使用操作系统内置字体（Microsoft YaHei / PingFang SC / Arial），不引入任何外部字体文件与在线字体服务，避免 CDN 依赖。
+- 图标：全部使用本地 SVG 图标（images/icons.svg），通过 <use> 引用，不使用 iconfont 在线服务。
+- 图片：房源、小区、装修等图片均下载到本地 images/ 目录，不使用外链。
