@@ -92,3 +92,37 @@ document.querySelectorAll('[data-kw]').forEach(function (a) {
     items[idx].classList.add('active');
   }, 4000);
 })();
+
+
+// ---------- Canvas 装饰动画（动画类型3：缓慢漂浮的光点） ----------
+(function () {
+  var cv = document.getElementById('yuDecorCanvas');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  cv.width = 260; cv.height = 200;
+  var pts = [];
+  for (var i = 0; i < 26; i++) {
+    pts.push({
+      x: Math.random() * cv.width,
+      y: Math.random() * cv.height,
+      r: 1 + Math.random() * 2,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -0.2 - Math.random() * 0.4,
+      a: 0.2 + Math.random() * 0.5
+    });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    pts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -5) { p.y = cv.height + 5; p.x = Math.random() * cv.width; }
+      if (p.x < -5) p.x = cv.width + 5;
+      if (p.x > cv.width + 5) p.x = -5;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,167,80,' + p.a + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
