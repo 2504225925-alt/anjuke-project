@@ -6,7 +6,7 @@
     "phone": "138-0000-1001",
     "rating": 4.9,
     "dealCount": 126,
-    "avatar": "images/agent1.svg"
+    "avatar": "images/agent1.jpg"
   },
   {
     "id": 2,
@@ -15,7 +15,7 @@
     "phone": "138-0000-1002",
     "rating": 4.8,
     "dealCount": 98,
-    "avatar": "images/agent2.svg"
+    "avatar": "images/agent2.jpg"
   },
   {
     "id": 3,
@@ -24,6 +24,6 @@
     "phone": "138-0000-1003",
     "rating": 4.7,
     "dealCount": 85,
-    "avatar": "images/agent3.svg"
+    "avatar": "images/agent3.jpg"
   }
 ]
