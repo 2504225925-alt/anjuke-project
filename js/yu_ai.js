@@ -46,21 +46,21 @@ function yuLocalMatch(text) {
   return { district: district, layout: layout, maxPrice: maxPrice, kw: text.indexOf('地铁') >= 0 ? '地铁' : (text.indexOf('学区') >= 0 ? '学区' : '') };
 }
 
-// 大模型调用（预留接口，可接入真实 LLM）
+// 大模型调用：优先走后端代理（密钥在后端 .env，不暴露前端）
 async function yuAskLLM(text) {
-  if (!yuLLMConfig.enabled || !yuLLMConfig.apiKey) return null;
   try {
-    var res = await fetch(yuLLMConfig.endpoint, {
+    var res = await fetch('http://127.0.0.1:8325/api/ai/chat', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + yuLLMConfig.apiKey },
-      body: JSON.stringify({ model: yuLLMConfig.model, messages: [
-        { role: 'system', content: '你是房产助手，从用户描述中提取 district、layout、maxPrice 三个字段，只返回 JSON。' },
-        { role: 'user', content: text }
-      ] })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
     });
     var data = await res.json();
-    return JSON.parse(data.choices[0].message.content);
-  } catch (e) { return null; }
+    if (data.code === 0 && data.data && data.data.intent) {
+      console.log('[AI] 意图解析来源:', data.data.source || 'unknown');
+      return data.data.intent;
+    }
+  } catch (e) { console.log('[AI] 后端不可用，降级本地规则'); }
+  return null;
 }
 
 async function yuSend(text) {
