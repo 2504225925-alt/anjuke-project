@@ -323,3 +323,28 @@ table.yu-table { width:100%; border-collapse: collapse; }
 
 /* ===== Canvas 装饰动画（首页底部漂浮光点） ===== */
 .yu-decor-canvas { position: fixed; right: 0; bottom: 0; width: 260px; height: 200px; pointer-events: none; z-index: 1; opacity: .55; }
+
+/* ===== 官网风格首页：左主栏 + 右侧栏 ===== */
+.yu-home-grid { display:grid; grid-template-columns: 1fr 300px; gap:24px; align-items:start; }
+.yu-home-two { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.yu-home-side { padding-top:18px; }
+.yu-side-section { margin-bottom:28px; }
+.yu-side-section .yu-section-title { margin-bottom:12px; }
+.yu-side-section .yu-section-title h2 { font-size:17px; }
+/* 特色楼盘 */
+.yu-feature-group { margin-bottom:18px; }
+.yu-feature-group h4 { display:inline-block; font-size:13px; color:var(--yu-green); border:1px solid var(--yu-green); padding:3px 8px; margin-bottom:8px; font-weight:400; }
+.yu-feature-row { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px dotted #eee; font-size:13px; }
+.yu-feature-row a { color:#333; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.yu-feature-row a:hover { color:var(--yu-primary); }
+.yu-feature-row span { color:#999; white-space:nowrap; }
+/* 新房动态 */
+.yu-dynamic-list a { display:block; padding:9px 0; border-bottom:1px dotted #eee; font-size:13px; color:#333; line-height:1.5; }
+.yu-dynamic-list a:hover { color:var(--yu-primary); }
+
+/* 覆盖：首页热点追踪/实地探盘列表（左主栏内两列，改为堆叠卡片避免文字竖排） */
+.yu-home-two .yu-news-list { grid-template-columns: 1fr; }
+.yu-home-two .yu-news { display: flex; align-items: center; gap: 12px; padding: 10px; }
+.yu-home-two .yu-news img { width: 120px; height: 80px; object-fit: cover; flex-shrink: 0; }
+.yu-home-two .yu-news h4 { font-size: 14px; margin-bottom: 6px; line-height: 1.4; }
+.yu-home-two .yu-news p { font-size: 12px; line-height: 1.5; }
