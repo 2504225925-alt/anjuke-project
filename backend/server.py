@@ -19,6 +19,15 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE, "anjuke.db")
 PORT = 8325
 
+# 从项目根目录 .env 加载密钥（.env 已加入 .gitignore，不会进仓库）
+ENV_PATH = os.path.join(os.path.dirname(BASE), ".env")
+if os.path.exists(ENV_PATH):
+    for line in open(ENV_PATH, encoding="utf-8"):
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip())
+
 
 def db():
     conn = sqlite3.connect(DB_PATH)
@@ -190,28 +199,59 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(ok({"id": cur.lastrowid}))
 
         if path == "/api/ai/chat":
-            # AI 找房接口：本地意图解析（在线模型可在此转发）
+            # AI 找房接口：真实大模型代理（密钥从 .env 读取，不进仓库）
             text = data.get("message", "")
+            api_key = os.environ.get("SILICONFLOW_API_KEY", "")
+            llm_model = os.environ.get("LLM_MODEL", "Qwen/Qwen3-8B")
+            llm_endpoint = "https://api.siliconflow.cn/v1/chat/completions"
+            source = "local"
             intent = {}
-            for d in ["沈河", "和平", "皇姑", "铁西", "浑南", "于洪"]:
-                if d in text:
-                    intent["district"] = d + "区"
-            if "万" in text and "maxPrice" not in intent:
-                import re
-                m2 = re.search(r"(\d+)\s*万", text)
-                if m2:
-                    intent["maxPrice"] = int(m2.group(1))
-            if "一居" in text or "1室" in text:
-                intent["layout"] = "1室1厅"
-            elif "三居" in text or "3室" in text:
-                intent["layout"] = "3室2厅"
-            elif "两居" in text or "2室" in text:
-                intent["layout"] = "2室1厅"
-            import re
-            m = re.search(r"(\d+)万", text)
-            if m:
-                intent["maxPrice"] = int(m.group(1))
-            return self.send_json(ok({"intent": intent, "reply": "已解析您的找房需求"}))
+
+            if api_key:
+                try:
+                    import urllib.request as _ur
+                    payload = json.dumps({
+                        "model": llm_model,
+                        "messages": [
+                            {"role": "system", "content": "你是房产助手。从用户描述中提取 district、layout、maxPrice、kw 四个字段，只输出 JSON，不要其他文字。district 取值：沈河区/和平区/皇姑区/铁西区/浑南区/于洪区；layout 取值：1室1厅/2室1厅/3室2厅/4室2厅；maxPrice 为数字(万元)；kw 为关键词如地铁/学区，无则空字符串。"},
+                            {"role": "user", "content": text}
+                        ],
+                        "temperature": 0.1,
+                        "max_tokens": 200
+                    }).encode("utf-8")
+                    req = _ur.Request(llm_endpoint, data=payload, headers={
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + api_key
+                    })
+                    with _ur.urlopen(req, timeout=25) as resp:
+                        result = json.loads(resp.read().decode("utf-8"))
+                    content = result["choices"][0]["message"]["content"]
+                    # 清洗模型可能返回的 ```json 包裹
+                    content = content.strip().replace("```json", "").replace("```", "").strip()
+                    intent = json.loads(content)
+                    source = "llm"
+                except Exception as e:
+                    source = "local_error"
+
+            if source != "llm":
+                # 本地规则降级（保证无 Key 或调用失败时功能仍可运行）
+                for d in ["沈河", "和平", "皇姑", "铁西", "浑南", "于洪"]:
+                    if d in text:
+                        intent["district"] = d + "区"
+                if "一居" in text or "1室" in text:
+                    intent["layout"] = "1室1厅"
+                elif "三居" in text or "3室" in text:
+                    intent["layout"] = "3室2厅"
+                elif "两居" in text or "2室" in text:
+                    intent["layout"] = "2室1厅"
+                import re as _re
+                m = _re.search(r"(\d+)\s*万", text)
+                if m:
+                    intent["maxPrice"] = int(m.group(1))
+                intent["kw"] = "地铁" if "地铁" in text else ("学区" if "学区" in text else "")
+
+            print("[AI] source=%s intent=%s" % (source, intent))
+            return self.send_json(ok({"intent": intent, "reply": "已解析您的找房需求", "source": source, "model": llm_model if source == "llm" else "local-rule"}))
 
         # 后台新增（需 token）
         if path.startswith("/api/admin/") and self.auth():
