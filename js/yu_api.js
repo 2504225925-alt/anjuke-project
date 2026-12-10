@@ -1,7 +1,29 @@
 /*
  * 姓名：于桐彬  学号：24003150115  时间：2026年12月
- * 数据接口封装：本地 JSON + fetch，统一响应 { code, message, data }
+ * 数据接口封装：优先调用真实后端（Python + SQLite，路径 A），失败自动降级本地 JSON
+ * 统一响应格式 { code, message, data }
  */
+// 真实后端地址：本地启动 python backend/server.py 后生效；线上静态站点自动降级本地 JSON
+var yuApiBase = 'http://127.0.0.1:8325';
+var yuUseBackend = false; // 启动时探测后端，可用则自动开启
+
+// 探测后端是否在线
+async function yuDetectBackend() {
+  try {
+    var r = await fetch(yuApiBase + '/api/stats', { signal: AbortSignal.timeout ? AbortSignal.timeout(1200) : undefined });
+    var j = await r.json();
+    yuUseBackend = (j.code === 0);
+  } catch (e) { yuUseBackend = false; }
+  return yuUseBackend;
+}
+yuDetectBackend();
+
+// 真实后端请求封装
+async function yuFetchApi(path, options) {
+  var r = await fetch(yuApiBase + path, options);
+  return await r.json();
+}
+
 var yuDB = { houses: [], rents: [], agents: [], users: [], comments: [], categories: [] };
 
 function yuOk(data) { return Promise.resolve({ code: 0, message: 'ok', data: data }); }
@@ -33,8 +55,21 @@ function yuData(entity) {
 var yuApi = {
   // 房源列表：分页 + 区域 + 户型 + 关键词 + 排序
   getHouses: async function (p) {
-    await yuLoadDB();
     p = p || {};
+    // 路径 A：优先调用真实后端接口（SQLite 数据）
+    if (yuUseBackend) {
+      try {
+        var q = new URLSearchParams();
+        if (p.type === 'rent') q.set('type', 'rent');
+        ['district', 'layout', 'kw', 'minPrice', 'maxPrice', 'sort', 'page', 'size'].forEach(function (k) {
+          if (p[k] !== undefined && p[k] !== '' && p[k] !== '全部') q.set(k, p[k]);
+        });
+        var res = await yuFetchApi('/api/houses?' + q.toString());
+        if (res.code === 0) return res;
+      } catch (e) { yuUseBackend = false; }
+    }
+    // 降级：本地 JSON
+    await yuLoadDB();
     var entity = (p.type === 'rent') ? 'rents' : 'houses';
     var list = yuData(entity).filter(function (h) { return h.status !== 0; });
     if (p.district && p.district !== '全部') list = list.filter(function (h) { return h.district === p.district; });
@@ -58,6 +93,12 @@ var yuApi = {
 
   // 房源详情：按 id（URL 传参）
   getHouseById: async function (id, type) {
+    if (yuUseBackend) {
+      try {
+        var r = await yuFetchApi('/api/houses/' + id);
+        if (r.code === 0) return r;
+      } catch (e) { yuUseBackend = false; }
+    }
     await yuLoadDB();
     var entity = (type === 'rent') ? 'rents' : 'houses';
     var h = yuData(entity).find(function (x) { return x.id === Number(id); });
@@ -71,6 +112,9 @@ var yuApi = {
   },
 
   getAgents: async function () {
+    if (yuUseBackend) {
+      try { var r = await yuFetchApi('/api/agents'); if (r.code === 0) return r; } catch (e) { yuUseBackend = false; }
+    }
     await yuLoadDB();
     return yuOk(yuData('agents'));
   },
@@ -79,6 +123,9 @@ var yuApi = {
     return yuOk(yuData('agents').find(function (a) { return a.id === Number(id); }) || null);
   },
   getComments: async function (houseId) {
+    if (yuUseBackend) {
+      try { var r = await yuFetchApi('/api/comments?houseId=' + houseId); if (r.code === 0) return r; } catch (e) { yuUseBackend = false; }
+    }
     await yuLoadDB();
     return yuOk(yuData('comments').filter(function (c) { return c.houseId === Number(houseId); }));
   },
@@ -93,6 +140,12 @@ var yuApi = {
 
   // 登录：密码 MD5 比对
   login: async function (username, password) {
+    if (yuUseBackend) {
+      try {
+        var r = await yuFetchApi('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({username:username,password:password}) });
+        if (r.code === 0) return r;
+      } catch (e) { yuUseBackend = false; }
+    }
     await yuLoadDB();
     var user = yuData('users').find(function (u) { return u.username === username; });
     if (!user) return yuFail(401, '用户不存在');
@@ -123,6 +176,9 @@ var yuApi = {
   // 后台统计接口（仪表盘真实数据）
   getStat: async function () {
     if (!yuGetToken()) return yuFail(401, '未登录');
+    if (yuUseBackend) {
+      try { var r = await yuFetchApi('/api/stats'); if (r.code === 0) return r; } catch (e) { yuUseBackend = false; }
+    }
     await yuLoadDB();
     var houses = yuData('houses'), users = yuData('users'), agents = yuData('agents'), comments = yuData('comments');
     var byDistrict = yuDB.categories.map(function (c) {
