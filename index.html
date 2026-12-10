@@ -46,43 +46,80 @@
       <div class="yu-quick-item" onclick="location.href='profile.html'"><div class="yu-quick-icon" style="background:var(--yu-primary)"><svg class="yu-icon"><use href="images/icons.svg#yu-icon-user"></use></svg></div><p>我的收藏</p></div>
     </div>
 
-    <!-- 热门导购（模仿安居客首页大图轮播导购） -->
-    <section class="yu-section" style="padding-top:18px">
-      <div class="yu-section-title"><h2>热门导购</h2><a href="list.html">查看更多 →</a></div>
-      <div class="yu-guide-wrap">
-        <div class="yu-guide-main" id="yuGuideMain">
-          <a href="list.html?id=1" class="yu-guide-main-item active">
-            <img src="images/real_house1.jpg" alt="优选房源">
-            <div class="yu-guide-mask"><h3>品质三居 南北通透</h3><p>浑南区 · 万科翡翠公园 · 128万</p></div>
-          </a>
-          <a href="list.html?id=2" class="yu-guide-main-item">
-            <img src="images/real_house2.jpg" alt="地铁沿线">
-            <div class="yu-guide-mask"><h3>地铁沿线 出行便利</h3><p>沈河区 · 金地格调 · 96万</p></div>
-          </a>
-          <a href="list.html?id=3" class="yu-guide-main-item">
-            <img src="images/real_house3.jpg" alt="学区房源">
-            <div class="yu-guide-mask"><h3>学区房源 陪读首选</h3><p>皇姑区 · 中海寰宇天下 · 68万</p></div>
-          </a>
-        </div>
-        <div class="yu-guide-side">
-          <a href="list.html?id=4" class="yu-guide-side-item"><img src="images/real_house4.jpg" alt="花园洋房"><span>花园洋房 一楼带院</span></a>
-          <a href="list.html?id=5" class="yu-guide-side-item"><img src="images/real_house5.jpg" alt="江景大宅"><span>江景大宅 视野开阔</span></a>
-          <a href="list.html?id=6" class="yu-guide-side-item"><img src="images/real_house6.jpg" alt="精装公寓"><span>精装公寓 拎包入住</span></a>
-          <a href="list.html?id=7" class="yu-guide-side-item"><img src="images/real_house7.jpg" alt="LOFT公寓"><span>LOFT公寓 层高4.5米</span></a>
+    <!-- ===== 按安居客官网布局：左侧主栏 + 右侧边栏 ===== -->
+    <div class="yu-home-grid">
+      <div class="yu-home-main">
+        <!-- 热门导购：左大图轮播 + 右4小图 -->
+        <section class="yu-section" style="padding-top:18px">
+          <div class="yu-section-title"><h2>热门导购</h2><a href="list.html">查看更多 &gt;</a></div>
+          <div class="yu-guide-wrap">
+            <div class="yu-guide-main" id="yuGuideMain">
+              <a href="list.html?id=1" class="yu-guide-main-item active">
+                <img src="images/real_house1.jpg" alt="优选房源">
+                <div class="yu-guide-mask"><h3>推窗即山海 一席藏风华</h3><p>亿海圣居 · 高新芯山海相依 · 130-173㎡</p></div>
+              </a>
+              <a href="list.html?id=2" class="yu-guide-main-item">
+                <img src="images/real_house2.jpg" alt="地铁沿线">
+                <div class="yu-guide-mask"><h3>地铁沿线 出行便利</h3><p>沈河区 · 金地格调 · 96万</p></div>
+              </a>
+              <a href="list.html?id=3" class="yu-guide-main-item">
+                <img src="images/real_house3.jpg" alt="学区房源">
+                <div class="yu-guide-mask"><h3>学区房源 陪读首选</h3><p>皇姑区 · 中海寰宇天下 · 68万</p></div>
+              </a>
+            </div>
+            <div class="yu-guide-side">
+              <a href="list.html?id=4" class="yu-guide-side-item"><img src="images/real_house4.jpg" alt="楼盘"><span>绿城·沁香园 | 与大连共芬芳</span></a>
+              <a href="list.html?id=5" class="yu-guide-side-item"><img src="images/real_house5.jpg" alt="楼盘"><span>东港地铁口 精装现房</span></a>
+              <a href="list.html?id=6" class="yu-guide-side-item"><img src="images/real_house6.jpg" alt="楼盘"><span>万科澳舍 生活正在尽兴上映</span></a>
+              <a href="list.html?id=7" class="yu-guide-side-item"><img src="images/real_house7.jpg" alt="楼盘"><span>听澜心动生活季 中海听澜</span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 热点追踪 + 实地探盘（官网两栏并排） -->
+        <div class=" yu-home-two">
+          <section class="yu-section">
+            <div class="yu-section-title"><h2>热点追踪</h2><a href="list.html">更多 &gt;</a></div>
+            <div class="yu-news-list" id="yuNews"></div>
+          </section>
+          <section class="yu-section">
+            <div class="yu-section-title"><h2>实地探盘</h2><a href="list.html">更多 &gt;</a></div>
+            <div class="yu-news-list" id="yuFieldNews"></div>
+          </section>
         </div>
       </div>
-    </section>
 
-    <!-- 精选小区（真实小区照片 + 均价，模仿官网） -->
+      <!-- 右侧边栏：特色楼盘 + 新房动态 -->
+      <aside class="yu-home-side">
+        <section class="yu-side-section">
+          <div class="yu-section-title"><h2>特色楼盘</h2><a href="list.html">&gt;</a></div>
+          <div class="yu-feature-group"><h4>品牌开发商</h4>
+            <div class="yu-feature-row"><a href="list.html?kw=万科">大连绿地香树花城</a><span>售价待定</span></div>
+            <div class="yu-feature-row"><a href="list.html?kw=海湾">大连海湾城</a><span>售价待定</span></div>
+            <div class="yu-feature-row"><a href="list.html?kw=华润">华润二十四城</a><span>250万元/套起</span></div>
+          </div>
+          <div class="yu-feature-group"><h4>大户型</h4>
+            <div class="yu-feature-row"><a href="list.html?kw=港景">上方港景</a><span>售价待定</span></div>
+            <div class="yu-feature-row"><a href="list.html?kw=深蓝">绿城大连深蓝中心</a><span>售价待定</span></div>
+            <div class="yu-feature-row"><a href="list.html?kw=天城">商品天城</a><span>售价待定</span></div>
+          </div>
+          <div class="yu-feature-group"><h4>小户型</h4>
+            <div class="yu-feature-row"><a href="list.html?kw=霆华">雯霆华苑</a><span>售价待定</span></div>
+            <div class="yu-feature-row"><a href="list.html?kw=东盛">东盛启城</a><span>售价待定</span></div>
+          </div>
+        </section>
+
+        <section class="yu-side-section">
+          <div class="yu-section-title"><h2>新房动态</h2><a href="list.html">&gt;</a></div>
+          <div class="yu-dynamic-list" id="yuNewDynamic"></div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- 精选小区（真实小区照片 + 均价） -->
     <section class="yu-section">
       <div class="yu-section-title"><h2>精选小区</h2><a href="list.html">查看更多 →</a></div>
       <div class="yu-community-grid" id="yuCommunities"></div>
-    </section>
-
-    <!-- 热点追踪 -->
-    <section class="yu-section">
-      <div class="yu-section-title"><h2>热点追踪</h2><a href="list.html">更多资讯 →</a></div>
-      <div class="yu-news-list" id="yuNews"></div>
     </section>
 
     <section class="yu-section">
