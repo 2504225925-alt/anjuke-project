@@ -78,6 +78,31 @@ document.querySelectorAll('[data-kw]').forEach(function (a) {
   if (nbox) nbox.innerHTML = news.map(function (n) {
     return '<a class="yu-news" href="list.html"><img src="images/real_house' + n[2] + '.jpg" alt="资讯"><div><h4>' + n[0] + '</h4><p>' + n[1] + '</p></div></a>';
   }).join('');
+
+  // 实地探盘
+  var field = [
+    ['东港地铁口 精装现房 绿城桂语朝阳', '建面约42-58㎡ LOFT & 双钥匙，地铁上盖精品房源', 5],
+    ['听澜心动生活季 中海听澜', '中心城区稀缺房源，建面约89-120㎡', 6]
+  ];
+  var fbox = document.getElementById('yuFieldNews');
+  if (fbox) fbox.innerHTML = field.map(function (n) {
+    return '<a class="yu-news" href="list.html"><img src="images/real_house' + n[2] + '.jpg" alt="探盘"><div><h4>' + n[0] + '</h4><p>' + n[1] + '</p></div></a>';
+  }).join('');
+
+  // 新房动态
+  var dynamics = [
+    '嘉亿欣名筑 后排海景9800元/㎡',
+    '融创海逸长洲 82-140m²',
+    '绿城湖畔和庐 均价7000元/平',
+    '秀月麒林杏樾府 在售20余套 165平',
+    '万科澳舍 销售体验中心 已开放',
+    '维多利亚公馆',
+    '雅塞庭现房在售 79m²-177m²'
+  ];
+  var dbox = document.getElementById('yuNewDynamic');
+  if (dbox) dbox.innerHTML = dynamics.map(function (d) {
+    return '<a href="list.html?sort=newest">' + d + '</a>';
+  }).join('');
 })();
 
 // ---------- 热门导购轮播 ----------
