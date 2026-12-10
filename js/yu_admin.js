@@ -98,7 +98,7 @@ async function yuRenderEntity(entity) {
   var rows = res.data.list.map(function (item) {
     return '<tr>' + cols.map(function (f) {
       var v = item[f[0]];
-      if (f[0] === 'image' || f[0] === 'avatar') return '<td><img class="yu-thumb" src="' + (v || 'images/house1.svg') + '"></td>';
+      if (f[0] === 'image' || f[0] === 'avatar') return '<td><img class="yu-thumb" src="' + (v || 'images/real_house1.jpg') + '"></td>';
       return '<td>' + (v === undefined || v === null ? '—' : v) + '</td>';
     }).join('') +
       '<td><button class="yu-btn yu-btn-sm yu-btn-outline" data-edit="' + item.id + '">编辑</button> ' +
