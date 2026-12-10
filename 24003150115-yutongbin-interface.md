@@ -114,11 +114,18 @@
 
 - 未登录返回：`{ "code": 401, "message": "未登录", "data": null }`
 
-### 10. AI 找房接口
+### 10. AI 找房接口（真实大模型调用）
 - **方法 / 路径：** POST `/api/ai/chat`
-- **请求体：** `{ "message": "浑南三居200万左右" }`
-- **响应示例：** `{ "code": 0, "message": "success", "data": { "intent": { "district": "浑南区", "layout": "3室2厅", "maxPrice": 200 }, "reply": "已解析您的找房需求" } }`
-- 说明：预留在线大模型转发能力，免费额度限制下使用本地规则解析意图。
+- **请求体：** `{ "message": "我想在浑南买个三居，预算200万左右" }`
+- **实现：** 后端读取 `.env` 中的 SILICONFLOW_API_KEY，以 POST 方式调用硅基流动 `https://api.siliconflow.cn/v1/chat/completions`（模型 `Qwen/Qwen3-8B`），system 提示词约束模型只返回 district / layout / maxPrice / kw 四个字段的 JSON；密钥不暴露在前端仓库。模型调用失败时自动降级本地规则引擎，保证功能可运行。
+- **响应示例：**
+```json
+{ "code": 0, "message": "success", "data": {
+  "intent": { "district": "浑南区", "layout": "3室2厅", "maxPrice": 200, "kw": "" },
+  "reply": "已解析您的找房需求", "source": "llm", "model": "Qwen/Qwen3-8B"
+} }
+```
+- `source` 字段：`llm` 表示真实大模型返回，`local-rule` / `local_error` 表示本地规则兜底。
 
 ---
 
