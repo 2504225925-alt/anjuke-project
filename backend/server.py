@@ -151,13 +151,17 @@ class Handler(BaseHTTPRequestHandler):
                 "rentCount": cur.execute("SELECT COUNT(*) FROM rents").fetchone()[0],
                 "userCount": cur.execute("SELECT COUNT(*) FROM users").fetchone()[0],
                 "agentCount": cur.execute("SELECT COUNT(*) FROM agents").fetchone()[0],
+                "commentCount": cur.execute("SELECT COUNT(*) FROM comments").fetchone()[0],
                 "byDistrict": [dict(r) for r in cur.execute(
                     "SELECT district AS name, COUNT(*) AS value FROM houses GROUP BY district").fetchall()],
                 "byPrice": [dict(r) for r in cur.execute(
                     "SELECT CASE WHEN price<100 THEN '100万以下' WHEN price<200 THEN '100-200万' "
                     "WHEN price<300 THEN '200-300万' ELSE '300万以上' END AS name, COUNT(*) AS value "
                     "FROM houses GROUP BY name").fetchall()],
-                "trend": [{"date": "11-2%d" % i, "value": 2 + i} for i in range(1, 8)],
+                # 房源发布趋势：按 publishDate 从数据库真实统计（取最近 7 个有数据的日期）
+                "trend": [{"name": r["d"][5:], "value": r["v"]} for r in cur.execute(
+                    "SELECT publishDate AS d, COUNT(*) AS v FROM houses WHERE publishDate IS NOT NULL "
+                    "GROUP BY publishDate ORDER BY publishDate DESC LIMIT 7").fetchall()][::-1],
             }
             return self.send_json(ok(stats))
 
