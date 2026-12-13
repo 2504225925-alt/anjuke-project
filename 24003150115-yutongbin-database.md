@@ -78,18 +78,41 @@ CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT, count INTEGER);
 
 ### 2. rents（租房表）— 10 条
 字段同 houses，price 单位为元/月，type 固定为 'rent'。
+```json
+{ "id":1, "title":"精装两居 南北通透 近地铁", "community":"金地格调", "district":"中山区",
+  "layout":"2室1厅", "area":89, "price":3800, "type":"rent", "status":1,
+  "image":"images/real_house1.jpg", "agentId":2, "publishDate":"2026-11-02" }
+```
 
 ### 3. agents（经纪人表）— 3 条
-id, name, shop, phone, rating, dealCount, avatar
+字段：id, name, shop, phone, rating, dealCount, avatar
+```json
+{ "id":1, "name":"李文博", "shop":"安居客中山旗舰店", "phone":"138-0000-1001",
+  "rating":4.9, "dealCount":126, "avatar":"images/agent1.jpg" }
+```
 
 ### 4. users（用户表）— 2 条
-id, username(UNIQUE), password(MD5), nickname, email, phone, createTime
+字段：id, username(UNIQUE), password(MD5), nickname, email, phone, createTime
+```json
+{ "id":1, "username":"yu_tongbin", "password":"e10adc3949ba59abbe56e057f20f883e",
+  "nickname":"桐彬", "email":"yu@example.com", "phone":"13800001001", "createTime":"2026-11-01" }
+```
 
 ### 5. comments（评论表）— 3 条
-id, houseId, userId, content, createTime
+字段：id, houseId, userId, content, createTime
+```json
+{ "id":1, "houseId":1, "userId":2, "content":"房子采光确实不错，经纪人也很专业。", "createTime":"2026-11-20" }
+```
 
 ### 6. categories（区域表）— 5 条
-id, name, count
+字段：id, name, count
+```json
+{ "id":1, "name":"中山区", "count":3 }
+{ "id":2, "name":"西岗区", "count":2 }
+{ "id":3, "name":"沙河口区", "count":2 }
+{ "id":4, "name":"甘井子区", "count":2 }
+{ "id":5, "name":"旅顺口区", "count":2 }
+```
 
 ## 五、重建数据库
 
