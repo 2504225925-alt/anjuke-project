@@ -57,7 +57,7 @@ CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT, count INTEGER);
 | id | INTEGER | 主键 | 1 |
 | title | TEXT | 房源标题 | 精装两居 南北通透 近地铁 |
 | community | TEXT | 小区名称 | 金地格调 |
-| district | TEXT | 所在区域 | 沈河区 |
+| district | TEXT | 所在区域 | 中山区 |
 | layout | TEXT | 户型 | 2室1厅 |
 | area | REAL | 建筑面积(㎡) | 89 |
 | price | REAL | 总价(万元) | 128 |
@@ -65,13 +65,13 @@ CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT, count INTEGER);
 | image | TEXT | 本地图片路径 | images/real_house1.jpg |
 | agentId | INTEGER | 经纪人 id（外键） | 2 |
 | publishDate | TEXT | 发布日期 | 2026-11-02 |
-| description | TEXT | 房源详情 | 金地格调位于沈河区…… |
+| description | TEXT | 房源详情 | 金地格调位于中山区…… |
 | views | INTEGER | 浏览次数 | 157 |
 | status | INTEGER | 1 上架 / 0 下架 | 1 |
 
 测试数据示例：
 ```json
-{ "id":1, "title":"精装两居 南北通透 近地铁", "community":"金地格调", "district":"沈河区",
+{ "id":1, "title":"精装两居 南北通透 近地铁", "community":"金地格调", "district":"中山区",
   "layout":"2室1厅", "area":89, "price":128, "tags":"近地铁 满五唯一 精装修",
   "image":"images/real_house1.jpg", "agentId":2, "publishDate":"2026-11-02", "views":157, "status":1 }
 ```
