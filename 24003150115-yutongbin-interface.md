@@ -60,6 +60,13 @@
 ### 4. 租房列表接口
 - **方法 / 路径：** GET `/api/rents`
 - **数据源：** SQLite `rents` 表（price 单位元/月）
+- **请求参数：** 无（返回全部在租房源）
+- **响应示例：**
+```json
+{ "code": 0, "message": "success", "data": [
+  { "id": 1, "title": "精装一居 拎包入住", "community": "中山九号", "district": "中山区", "layout": "1室1厅", "area": 52, "price": 2600, "type": "rent", "status": 1 }
+] }
+```
 
 ### 5. 经纪人接口
 - **方法 / 路径：** GET `/api/agents`
@@ -67,6 +74,13 @@
 
 ### 6. 评论接口
 - **方法 / 路径：** GET `/api/comments?houseId=1`
+- **请求参数：** houseId（number，房源 id，可选；不传返回全部评论）
+- **响应示例：**
+```json
+{ "code": 0, "message": "success", "data": [
+  { "id": 1, "houseId": 1, "userId": 2, "content": "房子采光很好，值得一看", "createTime": "2026-11-05" }
+] }
+```
 
 ### 7. 统计接口（仪表盘）
 - **方法 / 路径：** GET `/api/stats`
@@ -112,6 +126,13 @@
 | PUT | `/api/admin/houses` | 编辑房源 |
 | DELETE | `/api/admin/houses?id=1` | 删除房源 |
 
+后台接口通用请求头：`Authorization: Bearer <token>`
+后台列表响应示例：
+```json
+{ "code": 0, "message": "success", "data": [ { "id": 1, "title": "精装两居 南北通透 近地铁", "district": "中山区", "price": 128 } ] }
+```
+新增/编辑响应示例：`{ "code": 0, "message": "success", "data": { "id": 13 } }`
+删除响应示例：`{ "code": 0, "message": "success", "data": { "id": 1 } }`
 - 未登录返回：`{ "code": 401, "message": "未登录", "data": null }`
 
 ### 10. AI 找房接口（真实大模型调用）
