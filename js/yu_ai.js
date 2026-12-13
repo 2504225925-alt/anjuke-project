@@ -30,7 +30,7 @@ yuAddMsg('bot', '你好！我是安居客 AI 找房助手。告诉我你的预�
 
 // 本地规则引擎（LLM 降级方案）：解析自然语言意图
 function yuLocalMatch(text) {
-  var districts = ['沈河区', '和平区', '皇姑区', '铁西区', '浑南区', '于洪区'];
+  var districts = ['中山区', '西岗区', '沙河口区', '甘井子区', '旅顺口区', '金普新区'];
   var district = districts.find(function (d) { return text.indexOf(d) >= 0; }) || '';
   var layouts = ['一居', '两居', '三居', '四居'];
   var layoutMap = { '一居': '1室1厅', '两居': '2室1厅', '三居': '3室2厅', '四居': '4室2厅' };
