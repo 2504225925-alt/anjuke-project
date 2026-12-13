@@ -63,6 +63,7 @@ function yuRenderCard(h) {
 // ---------- 页头 ----------
 function yuRenderHeader(active) {
   var user = yuGetUser();
+  var savedCity = localStorage.getItem('yu_city') || '大连';
   var actions = user
     ? '<div class="yu-header-actions"><a href="profile.html" class="yu-user-chip"><span class="yu-avatar-sm">' + user.nickname.charAt(0) + '</span>' + user.nickname + '</a><a href="admin.html" class="yu-btn yu-btn-outline yu-btn-sm">后台管理</a><button class="yu-btn yu-btn-sm" style="background:#f1f5f9;color:#475569" onclick="yuLogout()">退出</button></div>'
     : '<div class="yu-header-actions"><a href="login.html" class="yu-btn yu-btn-outline yu-btn-sm">登录</a><a href="register.html" class="yu-btn yu-btn-primary yu-btn-sm">注册</a></div>';
@@ -79,7 +80,7 @@ function yuRenderHeader(active) {
   var html = toolHtml +
     '<header class="yu-header"><div class="yu-container yu-header-inner">' +
     '<a href="index.html" class="yu-logo"><span class="yu-logo-icon">安</span>安居客</a>' +
-    '<a href="javascript:;" class="yu-city" title="切换城市">沈阳 <span style="font-size:10px">▾</span></a>' +
+    '<a href="javascript:;" class="yu-city" id="yuCityBtn" onclick="yuOpenCityPanel()" title="切换城市">' + savedCity + ' <span style="font-size:10px">▾</span></a>' +
     '<nav class="yu-nav">' + navHtml + '</nav>' + actions +
     '</div></header>';
   var box = document.getElementById('yuHeader');
@@ -201,4 +202,66 @@ function yuMD5(str) {
     a = yuAddUnsigned(a, AA); b = yuAddUnsigned(b, BB); c = yuAddUnsigned(c, CC); d = yuAddUnsigned(d, DD);
   }
   return yuWordToHex(a) + yuWordToHex(b) + yuWordToHex(c) + yuWordToHex(d);
+}
+
+// ---------- 城市选择面板（模仿安居客官网城市选择页） ----------
+var yuCityGroups = {
+  '热门': ['北京','上海','广州','深圳','大连','杭州','成都','南京','天津','武汉','重庆','郑州'],
+  'A': ['鞍山','安阳','安庆','安康','安顺'],
+  'B': ['北京','保定','包头','滨州','宝鸡','本溪','北海','白城','百色'],
+  'C': ['成都','重庆','长沙','常州','长春','沧州','承德','长治','朝阳','潮州'],
+  'D': ['大连','东莞','德阳','大理','德州','东营','大庆','丹东','大同','达州'],
+  'E': ['鄂尔多斯','恩施','鄂州'],
+  'F': ['佛山','福州','阜阳','抚顺','阜新','抚州','防城港'],
+  'G': ['广州','赣州','桂林','贵阳',' Glasgow'],
+  'H': ['杭州','合肥','哈尔滨','海口','惠州','呼和浩特','邯郸','衡阳'],
+  'J': ['济南','南京','镇江','九江','荆州','嘉兴','金华','吉林'],
+  'K': ['昆明','昆山','开封','喀什'],
+  'L': ['洛阳','兰州','柳州','丽江','临沂','连云港','泸州'],
+  'N': ['南京','南昌','南宁','宁波','南通','南阳','内江'],
+  'Q': ['青岛','泉州','秦皇岛','齐齐哈尔','衢州'],
+  'S': ['上海','深圳','沈阳','石家庄','苏州','厦门','三亚','绍兴'],
+  'T': ['天津','太原','唐山','威海','潍坊','温州','烟台'],
+  'W': ['武汉','无锡','乌鲁木齐',' Wes','温州','芜湖','潍坊'],
+  'X': ['西安','厦门','徐州','西宁','襄阳','新乡','咸阳'],
+  'Y': ['扬州','烟台','银川','宜昌','榆林','盐城'],
+  'Z': ['郑州','珠海','中山','舟山','遵义','张家口','株洲']
+};
+// 清理异常项
+yuCityGroups['G'] = yuCityGroups['G'].filter(function(c){return c!==' Glasgow';});
+yuCityGroups['W'] = yuCityGroups['W'].filter(function(c){return c!==' Wes';});
+
+function yuOpenCityPanel() {
+  var old = document.getElementById('yuCityPanel');
+  if (old) old.remove();
+  var html = '<div class="yu-city-panel" id="yuCityPanel">' +
+    '<div class="yu-city-mask" onclick="yuCloseCityPanel()"></div>' +
+    '<div class="yu-city-dialog">' +
+      '<div class="yu-city-dialog-head"><h3>选择城市</h3><a href="javascript:;" onclick="yuCloseCityPanel()">×</a></div>' +
+      '<div class="yu-city-search"><input type="text" id="yuCitySearch" placeholder="请输入城市名" oninput="yuFilterCity()"><button onclick="yuFilterCity()">搜索</button></div>' +
+      '<div class="yu-city-body" id="yuCityBody">';
+  html += '<div class="yu-city-hot"><strong>热门城市</strong><div>' + yuCityGroups['热门'].map(function(c){return '<a href="javascript:;" onclick="yuChooseCity(\''+c+'\')">'+c+'</a>';}).join('') + '</div></div>';
+  Object.keys(yuCityGroups).forEach(function(k){
+    if (k === '热门') return;
+    html += '<div class="yu-city-letter"><strong>' + k + '</strong><div>' + yuCityGroups[k].map(function(c){return '<a href="javascript:;" onclick="yuChooseCity(\''+c+'\')">'+c+'</a>';}).join('') + '</div></div>';
+  });
+  html += '</div></div></div>';
+  document.body.insertAdjacentHTML('beforeend', html);
+}
+function yuCloseCityPanel() { var p = document.getElementById('yuCityPanel'); if (p) p.remove(); }
+function yuFilterCity() {
+  var kw = document.getElementById('yuCitySearch').value.trim();
+  var body = document.getElementById('yuCityBody');
+  if (!kw) { yuOpenCityPanel(); return; }
+  var all = [];
+  Object.keys(yuCityGroups).forEach(function(k){ all = all.concat(yuCityGroups[k]); });
+  var hit = all.filter(function(c){ return c.indexOf(kw) >= 0; });
+  body.innerHTML = '<div class="yu-city-letter"><strong>搜索结果</strong><div>' +
+    (hit.length ? hit.map(function(c){return '<a href="javascript:;" onclick="yuChooseCity(\''+c+'\')">'+c+'</a>';}).join('') : '<span style="color:#999">未找到相关城市</span>') + '</div></div>';
+}
+function yuChooseCity(city) {
+  localStorage.setItem('yu_city', city);
+  var btn = document.getElementById('yuCityBtn');
+  if (btn) btn.innerHTML = city + ' <span style="font-size:10px">▾</span>';
+  yuCloseCityPanel();
 }
