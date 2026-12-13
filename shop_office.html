@@ -24,11 +24,11 @@
     <div class="yu-card-grid" id="yuOffices"></div>
     <script>
     (function(){
-      var shops = [['太原街临街商铺','和平区 · 85㎡ · 售价180万',36],['中街商圈铺位','沈河区 · 120㎡ · 租金1.2万/月',37],['奥体中心商铺','浑南区 · 60㎡ · 售价95万',38],['铁西广场商铺','铁西区 · 95㎡ · 售价120万',39]];
+      var shops = [['太原街临街商铺','西岗区 · 85㎡ · 售价180万',36],['中街商圈铺位','中山区 · 120㎡ · 租金1.2万/月',37],['奥体中心商铺','旅顺口区 · 60㎡ · 售价95万',38],['甘井子广场商铺','甘井子区 · 95㎡ · 售价120万',39]];
       document.getElementById('yuShops').innerHTML = shops.map(function(s){
         return '<a class="yu-card" href="list.html"><img class="yu-card-img" src="images/real_house'+s[2]+'.jpg" alt="商铺"><div class="yu-card-body"><div class="yu-card-title">'+s[0]+'</div><div class="yu-card-meta">'+s[1]+'</div></div></a>';
       }).join('');
-      var offices = [['青年大街甲级写字楼','沈河区 · 200-800㎡ · 租金90元/㎡/月',40],['金融城商务中心','和平区 · 150-600㎡ · 租金75元/㎡/月',16],['浑南科技园办公','浑南区 · 100-500㎡ · 租金60元/㎡/月',17],['北站商圈写字楼','皇姑区 · 180-700㎡ · 租金80元/㎡/月',18]];
+      var offices = [['青年大街甲级写字楼','中山区 · 200-800㎡ · 租金90元/㎡/月',40],['金融城商务中心','西岗区 · 150-600㎡ · 租金75元/㎡/月',16],['旅顺口科技园办公','旅顺口区 · 100-500㎡ · 租金60元/㎡/月',17],['北站商圈写字楼','沙河口区 · 180-700㎡ · 租金80元/㎡/月',18]];
       document.getElementById('yuOffices').innerHTML = offices.map(function(s){
         return '<a class="yu-card" href="list.html"><img class="yu-card-img" src="images/real_house'+s[2]+'.jpg" alt="写字楼"><div class="yu-card-body"><div class="yu-card-title">'+s[0]+'</div><div class="yu-card-meta">'+s[1]+'</div></div></a>';
       }).join('');
