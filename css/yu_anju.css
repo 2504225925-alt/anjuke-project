@@ -348,3 +348,21 @@ table.yu-table { width:100%; border-collapse: collapse; }
 .yu-home-two .yu-news img { width: 120px; height: 80px; object-fit: cover; flex-shrink: 0; }
 .yu-home-two .yu-news h4 { font-size: 14px; margin-bottom: 6px; line-height: 1.4; }
 .yu-home-two .yu-news p { font-size: 12px; line-height: 1.5; }
+
+/* ===== 城市选择面板（模仿安居客官网） ===== */
+.yu-city-panel { position:fixed; inset:0; z-index:1000; display:flex; align-items:flex-start; justify-content:center; padding-top:60px; }
+.yu-city-mask { position:absolute; inset:0; background:rgba(0,0,0,.45); }
+.yu-city-dialog { position:relative; width:900px; max-width:92vw; max-height:82vh; background:#fff; border-radius:6px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.3); display:flex; flex-direction:column; }
+.yu-city-dialog-head { display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border-bottom:1px solid #eee; }
+.yu-city-dialog-head h3 { font-size:20px; color:#222; }
+.yu-city-dialog-head a { font-size:28px; color:#999; line-height:1; }
+.yu-city-dialog-head a:hover { color:#333; }
+.yu-city-search { display:flex; gap:10px; padding:16px 24px; }
+.yu-city-search input { flex:1; padding:10px 14px; border:1px solid #ddd; border-radius:4px; font-size:14px; }
+.yu-city-search button { padding:0 28px; background:var(--yu-green); color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:14px; }
+.yu-city-body { overflow-y:auto; padding:0 24px 24px; }
+.yu-city-hot, .yu-city-letter { display:flex; gap:16px; padding:14px 0; border-bottom:1px dashed #eee; }
+.yu-city-hot strong, .yu-city-letter strong { width:64px; flex-shrink:0; font-size:16px; color:#333; white-space:nowrap; }
+.yu-city-hot > div, .yu-city-letter > div { display:flex; flex-wrap:wrap; gap:8px 18px; }
+.yu-city-hot a, .yu-city-letter a { font-size:13px; color:#555; }
+.yu-city-hot a:hover, .yu-city-letter a:hover { color:var(--yu-primary); text-decoration:underline; }
