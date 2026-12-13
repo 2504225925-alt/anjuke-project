@@ -13,7 +13,7 @@
   <div class="yu-channel-hero">
     <div class="yu-container">
       <h1>新房</h1>
-      <p>精选品质楼盘，一站看遍沈阳新房</p>
+      <p>精选品质楼盘，一站看遍大连新房</p>
     </div>
   </div>
   <div class="yu-container yu-channel-body">
@@ -25,21 +25,21 @@
     <script>
     (function(){
       var houses = [
-        ['万科翡翠公园','浑南区 · 3室2厅 · 125㎡','215万',3],
-        ['金地格调','沈河区 · 2室1厅 · 89㎡','128万',1],
-        ['中海寰宇天下','皇姑区 · 1室1厅 · 52㎡','68万',2],
+        ['万科翡翠公园','旅顺口区 · 3室2厅 · 125㎡','215万',3],
+        ['金地格调','中山区 · 2室1厅 · 89㎡','128万',1],
+        ['中海寰宇天下','沙河口区 · 1室1厅 · 52㎡','68万',2],
         ['华发新城','旅顺口 · 2室2厅 · 98㎡','86万',4],
-        ['保利天禧','沈河区 · 3室2厅 · 140㎡','260万',5],
-        ['龙湖天屿','浑南区 · 4室2厅 · 165㎡','320万',6],
-        ['融创海逸长洲','浑南区 · 3室2厅 · 110㎡','175万',7],
-        ['华润置地·瑞璟','和平区 · 2室1厅 · 95㎡','145万',8]
+        ['保利天禧','中山区 · 3室2厅 · 140㎡','260万',5],
+        ['龙湖天屿','旅顺口区 · 4室2厅 · 165㎡','320万',6],
+        ['融创海逸长洲','旅顺口区 · 3室2厅 · 110㎡','175万',7],
+        ['华润置地·瑞璟','西岗区 · 2室1厅 · 95㎡','145万',8]
       ];
       document.getElementById('yuNewHouses').innerHTML = houses.map(function(h){
         return '<a class="yu-card" href="detail.html?id=1"><img class="yu-card-img" src="images/real_house'+h[3]+'.jpg" alt="新房"><div class="yu-card-body"><div class="yu-card-title">'+h[0]+'</div><div class="yu-card-meta">'+h[1]+'</div><div class="yu-card-price">'+h[2]+'<small> · 新房</small></div></div></a>';
       }).join('');
       var news = [
-        ['万科翡翠公园新品入市','浑南区品质楼盘，建面89-140㎡，预计10月开盘',16],
-        ['金地格调精装交付','沈河区核心地段，地铁沿线，实景现房',17]
+        ['万科翡翠公园新品入市','旅顺口区品质楼盘，建面89-140㎡，预计10月开盘',16],
+        ['金地格调精装交付','中山区核心地段，地铁沿线，实景现房',17]
       ];
       document.getElementById('yuNewNews').innerHTML = news.map(function(n){
         return '<a class="yu-news" href="list.html"><img src="images/real_house'+n[2]+'.jpg" alt="资讯"><div><h4>'+n[0]+'</h4><p>'+n[1]+'</p></div></a>';
