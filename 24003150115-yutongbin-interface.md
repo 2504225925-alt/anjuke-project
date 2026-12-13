@@ -28,7 +28,7 @@
 |---|---|---|---|
 | page | number | 页码，默认 1 | page=1 |
 | size | number | 每页条数，默认 8 | size=8 |
-| district | string | 区域筛选 | district=沈河区 |
+| district | string | 区域筛选 | district=中山区 |
 | layout | string | 户型筛选 | layout=2室1厅 |
 | kw | string | 关键词 | kw=学区房 |
 | minPrice / maxPrice | number | 价格区间 | minPrice=100 |
@@ -38,7 +38,7 @@
 - **响应示例：**
 ```json
 { "code": 0, "message": "success", "data": {
-  "list": [ { "id": 12, "title": "新中式三居 品牌开发商 品质社区", "community": "融创壹号院", "district": "和平区", "layout": "3室2厅", "area": 142, "price": 328, "tags": "品牌开发商 品质社区", "image": "images/real_house12.jpg", "views": 268, "status": 1 } ],
+  "list": [ { "id": 12, "title": "新中式三居 品牌开发商 品质社区", "community": "融创壹号院", "district": "西岗区", "layout": "3室2厅", "area": 142, "price": 328, "tags": "品牌开发商 品质社区", "image": "images/real_house12.jpg", "views": 268, "status": 1 } ],
   "total": 12, "page": 1, "size": 2
 } }
 ```
@@ -48,7 +48,7 @@
 - **数据源：** SQLite `houses` 表按 id 查询
 - **响应示例：**
 ```json
-{ "code": 0, "message": "success", "data": { "id": 1, "title": "精装两居 南北通透 近地铁", "community": "金地格调", "district": "沈河区", "layout": "2室1厅", "area": 89, "price": 128, "description": "金地格调位于沈河区核心地段……", "views": 157 } }
+{ "code": 0, "message": "success", "data": { "id": 1, "title": "精装两居 南北通透 近地铁", "community": "金地格调", "district": "中山区", "layout": "2室1厅", "area": 89, "price": 128, "description": "金地格调位于中山区核心地段……", "views": 157 } }
 ```
 - 失败：`{ "code": 404, "message": "房源不存在", "data": null }`
 
@@ -63,7 +63,7 @@
 
 ### 5. 经纪人接口
 - **方法 / 路径：** GET `/api/agents`
-- **响应示例：** `{ "code": 0, "message": "success", "data": [ { "id": 1, "name": "李文博", "shop": "安居客沈河旗舰店", "rating": 4.9, "dealCount": 126 } ] }`
+- **响应示例：** `{ "code": 0, "message": "success", "data": [ { "id": 1, "name": "李文博", "shop": "安居客中山旗舰店", "rating": 4.9, "dealCount": 126 } ] }`
 
 ### 6. 评论接口
 - **方法 / 路径：** GET `/api/comments?houseId=1`
@@ -75,7 +75,7 @@
 ```json
 { "code": 0, "message": "success", "data": {
   "houseCount": 12, "rentCount": 10, "userCount": 2, "agentCount": 3,
-  "byDistrict": [ { "name": "沈河区", "value": 3 }, { "name": "和平区", "value": 2 } ],
+  "byDistrict": [ { "name": "中山区", "value": 3 }, { "name": "西岗区", "value": 2 } ],
   "byPrice": [ { "name": "100万以下", "value": 2 } ],
   "trend": [ { "date": "11-21", "value": 3 } ]
 } }
@@ -116,12 +116,12 @@
 
 ### 10. AI 找房接口（真实大模型调用）
 - **方法 / 路径：** POST `/api/ai/chat`
-- **请求体：** `{ "message": "我想在浑南买个三居，预算200万左右" }`
+- **请求体：** `{ "message": "我想在旅顺口买个三居，预算200万左右" }`
 - **实现：** 后端读取 `.env` 中的 SILICONFLOW_API_KEY，以 POST 方式调用硅基流动 `https://api.siliconflow.cn/v1/chat/completions`（模型 `Qwen/Qwen3-8B`），system 提示词约束模型只返回 district / layout / maxPrice / kw 四个字段的 JSON；密钥不暴露在前端仓库。模型调用失败时自动降级本地规则引擎，保证功能可运行。
 - **响应示例：**
 ```json
 { "code": 0, "message": "success", "data": {
-  "intent": { "district": "浑南区", "layout": "3室2厅", "maxPrice": 200, "kw": "" },
+  "intent": { "district": "旅顺口区", "layout": "3室2厅", "maxPrice": 200, "kw": "" },
   "reply": "已解析您的找房需求", "source": "llm", "model": "Qwen/Qwen3-8B"
 } }
 ```
