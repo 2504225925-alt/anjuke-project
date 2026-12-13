@@ -18,7 +18,7 @@ var yuState = {
 };
 
 // ---------- 筛选选项渲染（JS 效果 2：tab 选项卡） ----------
-var yuDistricts = ['全部', '沈河区', '和平区', '皇姑区', '铁西区', '浑南区', '于洪区'];
+var yuDistricts = ['全部', '中山区', '西岗区', '沙河口区', '甘井子区', '旅顺口区', '金普新区'];
 var yuPrices = yuIsRent
   ? ['全部', '3000元以下', '3000-5000元', '5000-8000元', '8000元以上']
   : ['全部', '100万以下', '100-200万', '200-300万', '300万以上'];
@@ -100,7 +100,7 @@ document.getElementById('yuSort').addEventListener('change', function (e) {
 });
 // 根据租房/二手房切换页面标题
 if (yuIsRent) {
-  document.getElementById('yuListTitle').textContent = '沈阳租房';
+  document.getElementById('yuListTitle').textContent = '大连租房';
   document.getElementById('yuCurrentTitle').textContent = '租房';
 } else if (yuState.district !== '全部') {
   document.getElementById('yuCurrentTitle').textContent = yuState.district + '二手房';
